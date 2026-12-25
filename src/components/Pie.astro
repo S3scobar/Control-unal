@@ -1,0 +1,22 @@
+---
+import { CREDITOS } from '../data/fotos.js';
+import { SITIO } from '../data/sitio.js';
+import Icono from './Icono.astro';
+const { autor } = SITIO;
+const REDES = [['github', 'GitHub', autor.github], ['instagram', 'Instagram', autor.instagram.url], ['mail', 'Correo', `mailto:${autor.correo}`]];
+---
+<footer class="pie">
+  <div class="ancho pie__in">
+    <img src="/img/marca/principal-sello.svg" alt="Ingeniería de Control, Facultad de Minas" width="168" height="168" loading="lazy" />
+    <div>
+      <p class="pie__autor">Creación y desarrollo web: <a href={autor.instagram.url} target="_blank" rel="author noopener">{autor.nombre}</a></p>
+      <ul class="pie__redes">{REDES.map(([icono, red, url]) => <li><a href={url} target={url.startsWith('http') ? '_blank' : undefined} rel="noopener" aria-label={`${red} de ${autor.nombre}`}><Icono nombre={icono} /></a></li>)}</ul>
+      <p>Proyecto estudiantil sin ánimo de lucro. No es un sitio oficial de la Universidad Nacional de Colombia: confirma fechas y trámites en <a href="https://minas.medellin.unal.edu.co/">minas.medellin.unal.edu.co</a>.</p>
+      <p>Otras webs hermanas: <a href="https://sistemasunal.vercel.app">Ingeniería de Sistemas</a>, <a href="https://quimica-cyan-one.vercel.app">Ingeniería Química</a>, <a href="https://electrica-chi.vercel.app">Ingeniería Eléctrica</a>, <a href="https://civil-unal.github.io/civil-unal/">Ingeniería Civil</a> y <a href="https://s3scobar.github.io/industrial-unal/">Ingeniería Industrial</a>.</p>
+      <details class="pie__fotos">
+        <summary>Créditos de las fotos</summary>
+        <ul>{Object.values(CREDITOS).map((c) => <li>{c.url ? <a href={c.url}>{c.que}</a> : c.que}: {c.texto}.</li>)}</ul>
+      </details>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,42 @@
+---
+// Una guía de información. Cada bloque sale solo si la guía lo trae en info.json
+import Icono from './Icono.astro';
+interface Enlace { texto: string; url: string }
+interface Datos {
+  id: string; categoria: string; etiqueta: string; titulo: string; subtitulo: string; enlaceExterno?: Enlace; enlaceOficial?: Enlace; puntosClave?: { icono: string; titulo: string; texto: string }[];
+  gruposPrelacion?: { numero: string; nombre: string; descripcion: string }[]; factoresIpa?: { titulo: string; detalle: string }[]; reglasDiaCita?: string[];
+  formula?: string; tabla?: { cabecera: string[]; filas: string[][] }; pasos?: { titulo: string; desc: string }[]; lugaresPago?: string[];
+  tramitesComunes?: { titulo: string; desc?: string; url: string }[]; consejo?: string;
+}
+interface Props { guia: Datos; icono: string }
+const { guia: g, icono } = Astro.props;
+const ICONOS: Record<string, string> = { alerta: 'triangle-alert', check: 'check', reloj: 'clock', grafica: 'chart-column', estrella: 'star', bolsa: 'wallet', manos: 'hand-heart' };
+const sinLugar = (t: string) => t.split(/: (.*)/s);
+---
+<article class="hoja" id={g.id} data-busca>
+  <header class="hoja__cab">
+    <span class="hoja__i"><Icono nombre={icono} px={28} /></span>
+    <div><p class="hoja__e">{g.etiqueta.replace(' · ', ', ')}</p><h2 class="sub">{g.titulo}</h2><p>{g.subtitulo}</p></div>
+  </header>
+  <div class="hoja__in">
+    {g.enlaceExterno && <a class="boton" href={g.enlaceExterno.url} target="_blank" rel="noopener"><Icono nombre="calendar-days" px={20} />{g.enlaceExterno.texto}</a>}
+    {g.puntosClave && <ul class="claves">{g.puntosClave.map((p) => <li><h3><Icono nombre={ICONOS[p.icono]} />{p.titulo}</h3><p>{p.texto}</p></li>)}</ul>}
+    {g.gruposPrelacion && <><h3 class="hoja__t"><Icono nombre="calendar-days" />Los 4 Grupos de Prelación oficiales</h3><ol class="claves claves--2">{g.gruposPrelacion.map((x) => <li><h4><b>{x.numero}</b>{x.nombre}</h4><p>{x.descripcion}</p></li>)}</ol></>}
+    {g.factoresIpa && <><h3 class="hoja__t"><Icono nombre="star" />¿Cómo sumar puntos en el IPA (Grupo 4)?</h3><ul class="claves claves--2">{g.factoresIpa.map((x) => <li><h4>{x.titulo}</h4><p>{x.detalle}</p></li>)}</ul></>}
+    {g.pasos && <><h3 class="hoja__t"><Icono nombre="clock" />Ciclo paso a paso</h3><ol class="claves claves--2">{g.pasos.map((p, i) => <li><h4><b>{i + 1}</b>{p.titulo}</h4><p>{p.desc}</p></li>)}</ol></>}
+    {g.reglasDiaCita && <><h3 class="hoja__t"><Icono nombre="check" />Reglas de oro para el día de tu cita</h3><ul class="puntos">{g.reglasDiaCita.map((x) => <li>{x}</li>)}</ul></>}
+    {g.lugaresPago && <><h3 class="hoja__t"><Icono nombre="hand-heart" />Dependencias habilitadas en la Sede Medellín</h3><ul class="lugares">{g.lugaresPago.map(sinLugar).map(([lugar, que]) => <li><b>{lugar}</b>{que}</li>)}</ul></>}
+    {g.tramitesComunes && <><h3 class="hoja__t"><Icono nombre="file-text" />Trámites académicos frecuentes</h3><ul class="lugares">{g.tramitesComunes.map((t) => <li><a href={t.url} target="_blank" rel="noopener">{t.titulo}</a>{t.desc}</li>)}</ul></>}
+    {g.formula && <p class="formula">{g.formula}</p>}
+    {g.tabla && (
+      <div class="tabla" tabindex="0" role="region" aria-label="Comparación de promedios"><table>
+        <thead><tr>{g.tabla.cabecera.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+        <tbody>{g.tabla.filas.map((f) => <tr>{f.map((c) => <td set:html={c} />)}</tr>)}</tbody>
+      </table></div>
+    )}
+    {g.categoria === 'papa' && <a class="calcula" href="/herramientas#papa"><Icono nombre="calculator" px={28} /><span><b>Calculadora de PAPA</b>Proyecta cómo cambiará tu promedio con las notas de este semestre.</span></a>}
+    <slot />
+    {g.consejo && <p class="consejo"><Icono nombre="triangle-alert" /><span><b>Consejo clave:</b> {g.consejo}</span></p>}
+    {g.enlaceOficial && <a class="fuente" href={g.enlaceOficial.url} target="_blank" rel="noopener"><Icono nombre="file-text" px={20} />{g.enlaceOficial.texto}</a>}
+  </div>
+</article>

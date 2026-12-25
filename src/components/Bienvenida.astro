@@ -1,0 +1,31 @@
+---
+// El mensaje de bienvenida de quien hizo la web. Sale al abrirla y, una vez cerrado, no vuelve en esa visita.
+import '../styles/bienvenida.css';
+import Icono from './Icono.astro';
+import { SITIO } from '../data/sitio.js';
+interface Props { soloAncho: boolean }
+const { soloAncho } = Astro.props;
+const { autor } = SITIO;
+---
+<aside class:list={['bienvenida', { 'bienvenida--ancho': soloAncho }]} id="bienvenida" aria-label="Mensaje de quien creó la web" hidden>
+  <button type="button" class="bienvenida__x" data-cerrar aria-label="Cerrar mensaje"><Icono nombre="x" px={18} /></button>
+  <div class="bienvenida__cab">
+    <img src="/img/marca/simbolo.svg" alt="" width="48" height="48" />
+    <p><b>{autor.nombre}</b><span>Representante de Sistemas, creador de la web</span></p>
+  </div>
+  <p>¡Hola! Soy <strong>Santiago Escobar</strong>. Creé esta plataforma para hacerte la vida en la U mucho más fácil. Si encuentras algún error o tienes ideas para mejorarla, ¡escríbeme!</p>
+  <div class="bienvenida__pie">
+    <a href={autor.instagram.url} target="_blank" rel="noopener" aria-label={`Instagram de ${autor.nombre}`}><Icono nombre="instagram" /></a>
+    <a href={`mailto:${autor.correo}`} aria-label={`Correo de ${autor.nombre}`}><Icono nombre="mail" /></a>
+    <button type="button" class="boton" data-cerrar>¡Entendido!</button>
+  </div>
+</aside>
+<script>
+  import { CLAVES, cerrado, cerrar } from '../scripts/memoria.js';
+  const caja = document.getElementById('bienvenida');
+  if (caja && !cerrado(CLAVES.bienvenida)) setTimeout(() => { caja.hidden = false; }, 800);
+  caja?.querySelectorAll('[data-cerrar]').forEach((b) => b.addEventListener('click', () => {
+    caja.hidden = true;
+    cerrar(CLAVES.bienvenida);
+  }));
+</script>

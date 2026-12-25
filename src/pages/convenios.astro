@@ -1,0 +1,33 @@
+---
+import '../styles/convenios.css';
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Ficha from '../components/Ficha.astro';
+import { convenios, tipos } from '../data/convenios/indice.json';
+
+const archivos = import.meta.glob('../data/convenios/*.json', { eager: true, import: 'default' });
+// Nombre corto para la cinta; uno nuevo sale con su nombre completo
+const CORTOS: Record<string, string> = { kiro: 'Kiro', matlab: 'MATLAB', 'microsoft-365': 'Microsoft 365', 'github-education': 'GitHub', jetbrains: 'JetBrains', spotify: 'Spotify', 'bienestar-auxilios': 'Auxilios UNAL', 'alianzas-estrategicas': 'Alianzas' };
+const nombreTipo = new Map(tipos.map((t) => [t.id, t.nombre]));
+const fichas = convenios.map((c) => ({ ...(archivos[`../data/convenios/${c.id}.json`] as object), ...c }));
+---
+<Base titulo="Convenios UNAL Medellín para estudiantes · Control" pagina="convenios"
+  descripcion="Diez convenios, beneficios y auxilios para estudiantes de la UNAL Medellín: MATLAB, Autodesk, Coursera, Microsoft 365 y apoyos de Bienestar, con sus pasos.">
+  <main class="pagina">
+    <Cabecera titulo="Convenios" texto="Cursos, software y apoyos: toca uno y actívalo." lado>
+      <ul class="cinta desliza" aria-label="Ir a un convenio">
+        {convenios.map((c) => <li><a class="vidrio-osc" href={`#${c.id}`}>{CORTOS[c.id] ?? c.nombre}</a></li>)}
+      </ul>
+    </Cabecera>
+    <div class="ancho">
+      <div class="filtros conv-f" role="group" aria-label="Filtrar por tipo">
+        <button type="button" class="filtro" data-filtro="" aria-pressed="true">Todos<b>{convenios.length}</b></button>
+        {tipos.map((t) => <button type="button" class="filtro" data-filtro={t.id} data-texto={t.descripcion} aria-pressed="false">{t.nombre}<b>{convenios.filter((c) => c.tipo === t.id).length}</b></button>)}
+      </div>
+      <p class="conv-t" id="tipo-texto" aria-live="polite">Los convenios son acuerdos de la Universidad; los beneficios son programas de las empresas para estudiantes.</p>
+      <div class="convenios" id="lista">{fichas.map((f) => <Ficha ficha={f} tipo={nombreTipo.get(f.tipo)} />)}</div>
+      <p class="conv-t conv-t--fin">Los pasos vienen de las páginas oficiales de cada servicio y de los instructivos de la Universidad. Pueden cambiar con el tiempo: si algo no coincide, revisa el enlace oficial de cada uno.</p>
+    </div>
+  </main>
+</Base>
+<script>import '../scripts/convenios.js';</script>

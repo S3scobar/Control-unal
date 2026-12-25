@@ -1,0 +1,53 @@
+---
+import '../styles/avance.css';
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Icono from '../components/Icono.astro';
+import Cabecera from '../components/Cabecera.astro';
+---
+<Base titulo="Mi avance en Ingeniería de Control UNAL · Créditos y PAPA" pagina="avance"
+  descripcion="Pega tu historia académica del SIA y mira cuántos créditos llevas de los 171 de Ingeniería de Control, qué te falta y cuándo te graduarías. Todo queda en tu equipo.">
+  <main class="pagina">
+    <Cabecera titulo="Mi avance" texto="Cuántos créditos llevas, qué te falta y en qué semestre te graduarías." />
+    <div class="ancho">
+      <div id="avance-juego" hidden></div>
+      <details class="entrada plegable" id="entrada" open>
+        <summary><Icono nombre="upload" /><h2>Trae tu historia del SIA</h2><Icono nombre="chevron-down" /></summary>
+        <div class="entrada__in">
+          <div>
+            <ol class="pasos">
+              <li>Entra al <a href="https://sia.unal.edu.co/" target="_blank" rel="noopener">SIA</a> y abre <b>Historia Académica</b>.</li>
+              <li>Selecciona todo con <kbd>Ctrl</kbd> + <kbd>A</kbd> y copia con <kbd>Ctrl</kbd> + <kbd>C</kbd>. En el celular, mantén presionado y elige «Seleccionar todo».</li>
+              <li>Pégalo en el cuadro y toca <b>Ver mi avance</b>.</li>
+            </ol>
+            <p class="entrada__priv"><Icono nombre="lock" /><span>Tu historia nunca sale de tu equipo: se lee aquí mismo, queda guardada en este navegador y no se envía a nadie. Puedes borrarla cuando quieras.</span></p>
+          </div>
+          <div class="entrada__f">
+            <label for="historia-texto">Pega aquí lo que copiaste del SIA</label>
+            <textarea id="historia-texto" rows="9" spellcheck="false" autocomplete="off" placeholder="Historia Académica…" aria-describedby="entrada-error"></textarea>
+            <p class="entrada__error" id="entrada-error" role="alert" hidden></p>
+            <div class="entrada__b">
+              <button type="button" class="boton" id="btn-guardar">Ver mi avance</button>
+              <button type="button" class="enlace" id="btn-borrar" hidden>Borrar mis datos</button>
+            </div>
+            <div class="entrada__c" id="borrar-seguro" hidden>
+              <p>Se borran tu historia, tu nombre y tu ritmo de este navegador. No se puede deshacer.</p>
+              <button type="button" class="boton entrada__si" id="confirmar-borrar">Sí, borrar</button>
+              <button type="button" class="enlace" id="cancelar-borrar">Mejor no</button>
+            </div>
+          </div>
+        </div>
+      </details>
+      <section class="previa" id="previa" aria-labelledby="previa-t">
+        <Foto nombre={'grado'} />
+        <div>
+          <h2 class="sub" id="previa-t">Qué vas a ver</h2>
+          <p>Cuántos créditos llevas de los 171, tu PAPA, cuánto te falta de fundamentación, disciplinar y libre elección, y en qué semestre te graduarías según tu ritmo. Además, la <a href="/malla">malla</a> marcará lo que ya aprobaste.</p>
+          <noscript><p>Esta sección necesita JavaScript para leer tu historia. Actívalo en tu navegador para usarla.</p></noscript>
+        </div>
+      </section>
+      <p class="nota">Es una guía hecha por estudiantes. El conteo oficial de tus créditos es el del SIA.</p>
+    </div>
+  </main>
+</Base>
+<script>import '../scripts/avance/avance.js';</script>

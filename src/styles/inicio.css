@@ -1,0 +1,69 @@
+/* Canales de contacto */
+.canales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e3);
+}
+.canal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: 48px;
+  padding: 0 var(--e4);
+  border-radius: var(--r-pildora);
+  background: var(--tenue);
+  color: var(--noche);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: transform var(--d1) var(--sal);
+}
+.canal:active {
+  transform: scale(0.97);
+}
+.canal--ig {
+  background: var(--ig-morado) linear-gradient(45deg, var(--ig-rosa), var(--ig-morado) 55%, var(--ig-azul));
+  color: var(--blanco);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .canal:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Representación estudiantil */
+.repre__t {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: var(--e6);
+  border-radius: var(--r3);
+}
+.repre__p {
+  padding: var(--e6);
+}
+.repre__p + .repre__p {
+  border-left: 1px solid color-mix(in srgb, var(--noche) 14%, transparent);
+}
+.repre__p > p {
+  margin: var(--e1) 0 var(--e4);
+  color: var(--gris);
+}
+@media (max-width: 760px) {
+  .repre__t {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .repre__p {
+    padding: var(--e5);
+  }
+  .repre__p + .repre__p {
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--noche) 14%, transparent);
+  }
+}
+@media (max-width: 420px) {
+  .canal {
+    padding: 0 var(--e3);
+    font-size: var(--t1);
+  }
+}

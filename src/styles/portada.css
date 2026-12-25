@@ -1,0 +1,109 @@
+/* La portada: una sola imagen grande, el nombre encima y la ficha en vidrio */
+.portada {
+  padding-block: var(--e9) var(--e6);
+  background: var(--niebla);
+}
+.portada__marco {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--e6);
+  overflow: clip;
+  min-height: max(500px, calc(100svh - var(--e9) - var(--e6)));
+  max-height: 820px;
+  padding: var(--e7) var(--e7) var(--e5);
+  border-radius: var(--r3);
+  background: var(--noche);
+  color: var(--blanco);
+}
+.portada__marco > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 40%;
+}
+.portada__marco::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--hondo) 96%, transparent) 30%, color-mix(in srgb, var(--hondo) 70%, transparent) 55%, color-mix(in srgb, var(--hondo) 10%, transparent) 85%);
+}
+.portada__texto {
+  max-width: 720px;
+}
+.portada__t {
+  font-family: var(--f-titulo);
+  font-size: var(--t8);
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+.portada__t span {
+  display: block;
+  color: var(--senal);
+}
+.portada__p {
+  max-width: 32em;
+  margin-top: var(--e5);
+  font-size: var(--t4);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.portada__ficha {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--e3) var(--e6);
+  margin: 0;
+  padding: var(--e4) var(--e5);
+  border-radius: var(--r2);
+  color: var(--noche);
+}
+.portada__ficha div {
+  display: flex;
+  flex-direction: column;
+}
+.portada__ficha dt {
+  font-size: var(--t1);
+  color: var(--carbon);
+}
+.portada__ficha dd {
+  margin: 0;
+  font-weight: 600;
+}
+/* Al bajar, la foto se acomoda */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .portada__marco > img {
+      animation-name: hondura;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes hondura {
+  to {
+    transform: scale(1.14);
+  }
+}
+@media (max-width: 760px) {
+  .portada__marco {
+    max-height: none;
+    padding: var(--e5) var(--e4) var(--e4);
+  }
+  .portada__marco::before {
+    background: linear-gradient(color-mix(in srgb, var(--hondo) 96%, transparent) 42%, color-mix(in srgb, var(--hondo) 12%, transparent) 78%);
+  }
+  .portada__ficha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

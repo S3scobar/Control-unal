@@ -1,0 +1,32 @@
+---
+// Los cuatro frentes de la carrera (rutas de profundización del programa), en un mosaico de fotos con rótulos de vidrio
+import '../styles/frentes.css';
+import Foto from './Foto.astro';
+const FRENTES = [
+  { nombre: 'Modelamiento', foto: 'analisis', materias: 'Señales y Sistemas Lineales, Modelamiento de procesos e Identificación de Sistemas',
+    texto: 'Describes con matemáticas cómo se comporta un sistema y lo identificas a partir de sus datos.' },
+  { nombre: 'Automatización', foto: 'tablero', materias: 'Automatización de Procesos, Automatización Integrada y los cursos de Control',
+    texto: 'Programas controladores y supervisas líneas y plantas para que produzcan con calidad y sin paradas.' },
+  { nombre: 'Instrumentación', foto: 'fuentes', materias: 'Instrumentación, Electrónica Análoga y Digital, y Procesadores',
+    texto: 'Escoges sensores y actuadores, acondicionas la señal y mides lo que antes no se veía.' },
+  { nombre: 'Redes', foto: 'sala', materias: 'Telecomunicaciones y las optativas de Redes Teleinformáticas',
+    texto: 'Comunicas equipos, plantas y centros de control para que los datos lleguen a tiempo y seguros.' },
+] as const;
+---
+<section class="sec frentes" id="frentes">
+  <div class="ancho">
+    <div class="sec__cab"><h2 class="h" data-rv>Cuatro frentes, un mismo lazo</h2><p>Medir, decidir y actuar: la misma idea en una caldera, un robot, un dron o una red.</p></div>
+    <div class="mosaico">
+      {FRENTES.map((f) => (
+        <article class="frente" data-frente>
+          <Foto nombre={f.foto} />
+          <div class="frente__v vidrio">
+            <h3 class="sub">{f.nombre}</h3>
+            <p>{f.texto}</p>
+            <p class="frente__m"><b>En la malla:</b> {f.materias}.</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

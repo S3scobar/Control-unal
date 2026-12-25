@@ -1,0 +1,29 @@
+---
+// La historia del programa: al bajar, los años pasan de lado. Fechas del folleto de acreditación.
+import '../styles/historia.css';
+
+const HITOS = [
+  [1997, 'Nace el programa', 'El Consejo Académico crea Ingeniería de Control con el Acuerdo 23.'],
+  [1998, 'Primera cohorte', 'Entran los primeros estudiantes a la Facultad de Minas.'],
+  [2003, 'Primeros graduados', 'La Universidad entrega los primeros títulos de Ingeniero(a) de Control.'],
+  [2009, 'Alta calidad', 'El Consejo Nacional de Acreditación lo reconoce por seis años.'],
+  [2017, 'Semana de Control', 'Empieza la Semana de Ingeniería de Control, hecha por y para la carrera.'],
+  [2018, 'Ocho años más', 'Renueva su acreditación por ocho años y ajusta el plan de estudios.'],
+];
+---
+<section class="historia" id="historia">
+  <div class="historia__fijo">
+    <div class="ancho historia__marco">
+      <div class="sec__cab"><h2 class="h">Desde 1997 cerrando el lazo</h2><p>Los momentos que han marcado a la carrera.</p></div>
+      <ol class="historia__tira" role="list" tabindex="0" aria-label="Historia del programa">
+        {HITOS.map(([ano, que, texto]) => (
+          <li class="hito" data-hito>
+            <p class="hito__a">{ano}</p>
+            <h3 class="sub">{que}</h3>
+            <p>{texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

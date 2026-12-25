@@ -1,0 +1,15 @@
+---
+// Encabezado de las páginas interiores. A la derecha (lado) o debajo va la pieza viva de cada página.
+import Letras from './Letras.astro';
+interface Props { titulo: string; texto?: string; lado?: boolean }
+const { titulo, texto, lado = false } = Astro.props;
+---
+<header class="cab">
+  <div class:list={['ancho cab__in', { 'cab__in--lado': lado }]}>
+    <div class="cab__t">
+      <Letras nivel={1} class="titulo" texto={titulo} />
+      {texto && <p>{texto}</p>}
+    </div>
+    <slot />
+  </div>
+</header>

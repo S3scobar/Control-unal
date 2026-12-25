@@ -1,0 +1,32 @@
+---
+// Por qué escogerla, en mosaico. Cifras del folleto de acreditación y de la página oficial del programa.
+import '../styles/porque.css';
+import Foto from './Foto.astro';
+import { SITIO } from '../data/sitio.js';
+const { programa: p } = SITIO;
+const CIFRAS = [
+  ['noche', '86 %', 'de los egresados cotiza a seguridad social, según el Observatorio Laboral.'],
+  ['claro', '158', 'prácticas en empresas como Tigo, EPM, Bancolombia e ISAGEN.'],
+  ['acento', '+21', 'puntos sobre el grupo de referencia en las competencias genéricas de Saber Pro.'],
+];
+const RAZONES = [
+  ['Doble título en Francia', 'El convenio con ParisTech abre escuelas de ingeniería en París, con título francés.'],
+  ['De aquí salen empresas', 'Solenium, Unergy y Robótica Medellín nacieron de gente de la carrera.'],
+  ['Trabaja donde haya algo que automatizar', 'Energía, tecnología, industria, finanzas y telecomunicaciones.'],
+  ['La armas a tu medida', 'Tienes 34 créditos de libre elección y 12 de optativas disciplinares.'],
+];
+const PARA_TI = ['Te gustan las matemáticas y la física puestas a funcionar.', 'Quieres saber por qué una máquina hace lo que hace.', 'Te atraen la electrónica, la programación y los robots.', 'Disfrutas ajustar algo hasta que responde bien.'];
+---
+<section class="sec porque" id="porque">
+  <div class="ancho">
+    <div class="sec__cab"><h2 class="h" data-rv>Por qué escogerla</h2><p>Lo que dicen los números y lo que te llevas.</p></div>
+    <div class="mosaico">
+      <figure class="pieza pieza--foto"><Foto nombre={'equipo'} /><figcaption class="vidrio">Trabajo de laboratorio en la Facultad de Minas</figcaption></figure>
+      {CIFRAS.slice(0, 2).map(([tono, cifra, texto]) => <div class={`pieza pieza--${tono}`}><p class="pieza__n">{cifra}</p><p>{texto}</p></div>)}
+      {RAZONES.map(([titulo, texto]) => <div class="pieza pieza--razon"><h3 class="sub">{titulo}</h3><p>{texto}</p></div>)}
+      {CIFRAS.slice(2).map(([tono, cifra, texto]) => <div class={`pieza pieza--${tono}`}><p class="pieza__n">{cifra}</p><p>{texto}</p></div>)}
+      <div class="pieza pieza--ti"><h3 class="sub">¿Es para ti?</h3><ul class="puntos">{PARA_TI.map((t) => <li>{t}</li>)}</ul></div>
+    </div>
+    <p class="porque__enlaces"><a href={p.enlaces.pagina} target="_blank" rel="noopener">Página oficial del programa</a><a href={p.enlaces.pep} target="_blank" rel="noopener">Proyecto educativo del programa (PDF)</a><span>Código SIA {p.codigoSia}, SNIES {p.snies}</span></p>
+  </div>
+</section>

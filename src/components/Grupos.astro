@@ -1,0 +1,19 @@
+---
+// Los semilleros de la carrera en tarjetas de vidrio (src/data/sitio.js). No hay logos ni redes oficiales publicadas.
+import { SITIO } from '../data/sitio.js';
+---
+<section class="sec grupos" id="grupos">
+  <div class="ancho">
+    <div class="sec__cab"><h2 class="h" data-rv>Semilleros de investigación</h2><p>Seis lugares para investigar desde el pregrado. Pregunta en clase o al área curricular cómo entrar.</p></div>
+    <ul class="grupos__in" role="list" data-rejilla>
+      {SITIO.grupos.map((g) => (
+        <li class="grupo vidrio">
+          <h3 class="sub">{g.nombre}</h3>
+          <p class="grupo__q">{g.que}</p>
+          <p>{g.texto}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="grupos__mas"><a href={SITIO.semilleros} target="_blank" rel="noopener">Semilleros de energía eléctrica y automática en la Facultad</a></p>
+  </div>
+</section>

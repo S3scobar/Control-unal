@@ -1,0 +1,112 @@
+---
+import '../styles/malla.css';
+import '../styles/malla-catalogo.css';
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Icono from '../components/Icono.astro';
+import { asignaturas } from '../data/malla/asignaturas.json';
+import { agrupaciones, componentes } from '../data/malla/componentes.json';
+import { semestres } from '../data/malla/plan.json';
+import { SITIO } from '../data/sitio.js';
+import { ordenar } from '../scripts/malla/camino.js';
+
+const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const POR_PAGINA = 12;
+const materia = new Map(asignaturas.map((a) => [a.codigo, a]));
+const componenteDe = new Map(agrupaciones.map((g) => [g.id, g.componente]));
+const columnas = semestres.map((s) => ({ ...s, items: s.items.map((i) => {
+  const a = i.codigo ? materia.get(i.codigo)! : i, agrupacion = a.agrupacion!;
+  return { codigo: i.codigo, agrupacion, nombre: a.nombre, creditos: a.creditos, componente: componenteDe.get(agrupacion)! };
+}) }));
+const catalogo = [...asignaturas].sort(ordenar).map((a) => ({ ...a, componente: componenteDe.get(a.agrupacion)! }));
+const [primero] = componentes;
+const visibles = new Set(catalogo.filter((a) => a.componente === primero.id).slice(0, POR_PAGINA).map((a) => a.codigo));
+---
+<Base titulo="Malla de Control UNAL Medellín · 3531" pagina="malla"
+  descripcion="Malla interactiva de Ingeniería de Control, UNAL Medellín: 10 semestres, 171 créditos, prerrequisitos y lo que abre cada materia. Marca sola lo que ya aprobaste.">
+  <main class="pagina pagina--llena">
+    <Cabecera titulo="Malla curricular" texto="Toca una materia para seguir su camino." />
+
+    <section class="mallas" id="malla" aria-labelledby="malla-t">
+      <div class="progreso" id="malla-sesion" hidden>
+        <span class="progreso__i"><Icono nombre="check" /></span>
+        <p><b>Progreso en la malla<span id="malla-nombre"></span></b><span id="malla-resumen"></span></p>
+        <button type="button" class="interruptor" id="malla-sombra" aria-pressed="true"><i aria-hidden="true"></i>Sombrear aprobadas</button>
+        <a href="/avance">Ver Mi avance</a>
+      </div>
+      <aside class="progreso progreso--invita" id="malla-invita">
+        <span class="progreso__i"><Icono nombre="shield-check" /></span>
+        <p><b>¿Estudias Control en la UNAL?</b><span>Carga tu historia en Mi avance y la malla resalta sola las asignaturas que ya aprobaste. Nada sale de tu equipo.</span></p>
+        <a class="boton" href="/avance">Ir a Mi avance</a>
+      </aside>
+
+      <div class="centro">
+        <p>10 semestres y {SITIO.programa.creditos} créditos</p>
+        <h2 class="h" id="malla-t">La malla</h2>
+        <p class="sugerida"><Icono nombre="info" px={18} /><span>Esta es la malla curricular sugerida; sin embargo, puedes avanzar como lo decidas.</span></p>
+      </div>
+
+      <ul class="leyenda" aria-label="Convenciones">
+        {componentes.map((c) => <li class={`de--${c.id}`}><i class="leyenda__p"></i>{c.nombre}</li>)}
+        <li><i class="leyenda__a leyenda__a--previa"></i>Prerrequisito (te pide)</li>
+        <li><i class="leyenda__a leyenda__a--abre"></i>Te abre (se abre después)</li>
+        <li data-con-avance hidden><i class="leyenda__p leyenda__p--aprobada"></i>Aprobada</li>
+        <li data-con-avance hidden><i class="leyenda__a leyenda__a--curso"></i>En curso</li>
+      </ul>
+
+      <div class="marco-malla" tabindex="0" role="region" aria-label="Malla por semestres, se desliza a los lados">
+        <div class="rejilla" id="rejilla">
+          {columnas.map((s, n) => (
+            <section class="semestre">
+              <header><h3>Semestre {ROMANOS[n]}</h3><p>Créditos {s.creditos}</p></header>
+              <ul>
+                {s.items.map((i) => (
+                  <li data-al-final={['proyectos', 'trabajo-grado'].includes(i.agrupacion) || undefined}>
+                    <button type="button" class:list={['materia', `de--${i.componente}`, { 'materia--bolsa': !i.codigo }]} data-codigo={i.codigo} data-bolsa={i.codigo ? undefined : i.agrupacion} aria-pressed="false">
+                      <span class="materia__n">{i.nombre}</span>
+                      <span class="materia__c"><span class="solo-lector">Créditos: </span>{i.creditos}</span>
+                      <span class="materia__k"><span>{i.codigo ?? (i.agrupacion === 'libre' ? 'a tu elección' : 'ver opciones')}</span></span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+      <p class="mallas__ayuda">Pasa el cursor por encima de una asignatura para marcar en amarillo sus prerrequisitos y en azul lo que te abre. Desliza a los lados para explorar todos los semestres.</p>
+    </section>
+
+    <section class="asignaturas" id="asignaturas" aria-labelledby="asignaturas-t">
+      <div class="ancho">
+        <div class="centro">
+          <h2 class="h" id="asignaturas-t">Asignaturas por componente</h2>
+          <p>Elige un componente y una agrupación; la lista se muestra por páginas.</p>
+        </div>
+        <label class="buscador"><span class="solo-lector">Buscar asignatura por nombre o código</span><Icono nombre="search" /><input id="buscar-materia" type="search" autocomplete="off" placeholder="Nombre o código" /></label>
+        <div class="pestanas" id="pestanas" role="group" aria-label="Componentes">
+          {componentes.map((c) => <button type="button" class={`pestana de--${c.id}`} data-componente={c.id} aria-pressed={String(c.id === primero.id)}>{c.nombre}</button>)}
+        </div>
+        <div class="filtros agrupaciones" id="agrupaciones" role="group" aria-label="Agrupaciones del componente"></div>
+        <div class="resumen" id="resumen"></div>
+        <div id="catalogo">
+          <ul class="tarjetas" data-rejilla>
+            {catalogo.map((a) => (
+              <li data-codigo={a.codigo} data-componente={a.componente} data-agrupacion={a.agrupacion} data-obligatoria={a.obligatoria || undefined} hidden={!visibles.has(a.codigo)}>
+                <button type="button" class={`tarjeta de--${a.componente}`} data-ver-materia={a.codigo}>
+                  <span class="tarjeta__n">{a.nombre}</span>
+                  <span class="tarjeta__p"><span><b>{a.obligatoria ? 'Obligatoria' : 'Optativa'}</b> {a.codigo}</span><span class="tarjeta__c"><span class="solo-lector">Créditos: </span>{a.creditos}</span></span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p class="nada nada--caja" id="malla-nada" hidden></p>
+        </div>
+        <nav class="paginacion" id="paginacion" aria-label="Páginas de asignaturas"></nav>
+        <p class="nota">Datos del programa curricular 2026 de la Facultad de Minas (<a href={SITIO.programa.enlaces.malla} target="_blank" rel="noopener">malla oficial en PDF</a>). Antes de inscribir, confirma en el SIA o en {SITIO.programa.contacto.areaCurricular}. Si necesitas apoyo, están las <a href={SITIO.programa.enlaces.tutorias} target="_blank" rel="noopener">Tutorías GEA</a>.</p>
+      </div>
+    </section>
+    <aside class="detalle" id="detalle" role="region" aria-label="Detalle de la asignatura" aria-live="polite" hidden></aside>
+  </main>
+</Base>
+<script>import '../scripts/malla/malla.js';</script>

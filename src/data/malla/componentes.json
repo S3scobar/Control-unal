@@ -1,0 +1,122 @@
+{
+  "componentes": [
+    {
+      "id": "fundamentacion",
+      "nombre": "Fundamentación"
+    },
+    {
+      "id": "disciplinar",
+      "nombre": "Formación disciplinar o profesional"
+    },
+    {
+      "id": "libre",
+      "nombre": "Libre elección"
+    }
+  ],
+  "agrupaciones": [
+    {
+      "id": "matematicas-probabilidad-estadistica",
+      "componente": "fundamentacion",
+      "nombre": "Matemáticas, Probabilidad y Estadística",
+      "exigidos": 31,
+      "obligatorios": 31,
+      "optativos": 0
+    },
+    {
+      "id": "fisica-quimica",
+      "componente": "fundamentacion",
+      "nombre": "Física y Química",
+      "exigidos": 11,
+      "obligatorios": 11,
+      "optativos": 0
+    },
+    {
+      "id": "informatica",
+      "componente": "fundamentacion",
+      "nombre": "Herramientas Informáticas y Métodos Numéricos",
+      "exigidos": 7,
+      "obligatorios": 7,
+      "optativos": 0
+    },
+    {
+      "id": "optativas-fundamentacion",
+      "componente": "fundamentacion",
+      "nombre": "Optativas de Fundamentación",
+      "exigidos": 3,
+      "obligatorios": 0,
+      "optativos": 3
+    },
+    {
+      "id": "basicas-disciplinares",
+      "componente": "disciplinar",
+      "nombre": "Básicas Disciplinares",
+      "exigidos": 12,
+      "obligatorios": 12,
+      "optativos": 0
+    },
+    {
+      "id": "sistemas-dinamicos",
+      "componente": "disciplinar",
+      "nombre": "Sistemas Dinámicos",
+      "exigidos": 12,
+      "obligatorios": 12,
+      "optativos": 0
+    },
+    {
+      "id": "control",
+      "componente": "disciplinar",
+      "nombre": "Control",
+      "exigidos": 9,
+      "obligatorios": 9,
+      "optativos": 0
+    },
+    {
+      "id": "electronica-telecomunicaciones",
+      "componente": "disciplinar",
+      "nombre": "Electrónica y Telecomunicaciones",
+      "exigidos": 15,
+      "obligatorios": 15,
+      "optativos": 0
+    },
+    {
+      "id": "automatizacion-instrumentacion",
+      "componente": "disciplinar",
+      "nombre": "Automatización e Instrumentación",
+      "exigidos": 9,
+      "obligatorios": 9,
+      "optativos": 0
+    },
+    {
+      "id": "proyectos-ingenieria",
+      "componente": "disciplinar",
+      "nombre": "Proyectos en Ingeniería",
+      "exigidos": 10,
+      "obligatorios": 10,
+      "optativos": 0
+    },
+    {
+      "id": "optativas-disciplinares",
+      "componente": "disciplinar",
+      "nombre": "Optativas Disciplinares",
+      "exigidos": 12,
+      "obligatorios": 0,
+      "optativos": 12
+    },
+    {
+      "id": "trabajo-grado",
+      "componente": "disciplinar",
+      "nombre": "Trabajo de Grado",
+      "exigidos": 6,
+      "obligatorios": 6,
+      "optativos": 0
+    },
+    {
+      "id": "libre",
+      "componente": "libre",
+      "nombre": "Libre Elección",
+      "exigidos": 34,
+      "obligatorios": 0,
+      "optativos": 34
+    }
+  ]
+}

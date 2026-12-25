@@ -1,0 +1,62 @@
+---
+import '../styles/inicio.css';
+import Base from '../layouts/Base.astro';
+import Egresado from '../components/Egresado.astro';
+import Frentes from '../components/Frentes.astro';
+import Grupos from '../components/Grupos.astro';
+import Icono from '../components/Icono.astro';
+import Historia from '../components/Historia.astro';
+import Porque from '../components/Porque.astro';
+import Portada from '../components/Portada.astro';
+import Vida from '../components/Vida.astro';
+import { SITIO } from '../data/sitio.js';
+
+const { autor, programa: { contacto } } = SITIO;
+---
+<Base titulo="Ingeniería de Control UNAL Medellín · Guía estudiantil" pagina="inicio"
+  descripcion="Ingeniería de Control en la UNAL Medellín: perfil del egresado, malla de 171 créditos, avance de carrera, semilleros y convenios.">
+  <main>
+    <Portada />
+    <Frentes />
+    <Historia />
+    <Egresado />
+    <Porque />
+
+    <Vida />
+
+    <Grupos />
+
+    <section class="sec app" id="app">
+      <div class="ancho app__in">
+        <div>
+          <h2 class="sub">Llévala en el celular</h2>
+          <p>Instálala en el celular o el computador. Lo que ya viste funciona sin internet.</p>
+        </div>
+        <button type="button" class="boton" data-instalar><Icono nombre="download" />Instalar gratis</button>
+      </div>
+    </section>
+
+    <section class="sec repre" id="representacion">
+      <div class="ancho">
+        <div class="sec__cab"><h2 class="h" data-rv>¿A quién escribirle?</h2><p>Para lo de la web y para lo de la carrera.</p></div>
+        <div class="repre__t vidrio">
+          <div class="repre__p">
+            <h3 class="sub">{autor.nombre}</h3>
+            <p>Hice esta web. Pregúntame lo que necesites o avísame si algo no cuadra.</p>
+            <ul class="canales" role="list">
+              <li><a class="canal canal--ig" href={autor.instagram.url} target="_blank" rel="noopener"><Icono nombre="instagram" />{autor.instagram.cuenta}</a></li>
+              <li><a class="canal" href={`mailto:${autor.correo}`}><Icono nombre="mail" />{autor.correo}</a></li>
+            </ul>
+          </div>
+          <div class="repre__p">
+            <h3 class="sub">Asuntos estudiantiles</h3>
+            <p>Apoyos, trámites y acompañamiento para estudiantes de la Facultad de Minas.</p>
+            <ul class="canales" role="list">
+              <li><a class="canal" href={`mailto:${contacto.estudiantes}`}><Icono nombre="mail" />{contacto.estudiantes}</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

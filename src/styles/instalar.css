@@ -1,0 +1,248 @@
+/* Botón del menú y franja del inicio: no salen si ya está instalada */
+html[data-instalada] [data-instalar] {
+  display: none !important;
+}
+@media (display-mode: standalone) {
+  [data-instalar] {
+    display: none !important;
+  }
+}
+.instalar {
+  position: relative;
+  overflow: hidden;
+  min-height: 56px;
+  margin-right: auto;
+  padding: 0 var(--e5);
+  font-size: var(--t1);
+  box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--noche) 60%, transparent);
+}
+/* Ventana */
+.inst {
+  width: min(520px, 100% - 32px);
+  max-width: none;
+  max-height: min(760px, 100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r3);
+  background: var(--blanco);
+  color: var(--noche);
+  box-shadow: 0 34px 80px -24px color-mix(in srgb, var(--noche) 65%, transparent);
+  overflow: auto;
+  overscroll-behavior: contain;
+  transition:
+    transform var(--d2) var(--sal),
+    opacity var(--d2) var(--sal);
+}
+.inst::backdrop {
+  background: color-mix(in srgb, var(--noche) 55%, transparent);
+  transition: opacity var(--d2) ease;
+}
+@starting-style {
+  .inst[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  .inst[open]::backdrop {
+    opacity: 0;
+  }
+}
+.inst__c {
+  position: relative;
+  padding: var(--e5);
+}
+.inst__x {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--niebla);
+  transition: transform var(--d1) var(--sal);
+}
+.inst__x:active {
+  transform: scale(0.94);
+}
+.inst__cab {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: var(--e4);
+  align-items: center;
+  margin-bottom: var(--e5);
+  padding-right: var(--e7);
+}
+.inst__cab img {
+  border-radius: var(--r2);
+}
+.inst .h {
+  font-size: var(--t6);
+}
+.inst p {
+  font-size: var(--t2);
+  line-height: 1.4;
+  color: var(--gris);
+}
+.inst p svg {
+  display: inline-block;
+  vertical-align: -3px;
+  color: var(--noche);
+}
+.inst__n {
+  margin-top: var(--e5);
+}
+.inst .inst__n {
+  font-weight: 600;
+  color: var(--noche);
+}
+.inst__p {
+  counter-reset: p;
+  margin-top: var(--e2);
+}
+.inst__p li:not([hidden]) {
+  counter-increment: p;
+  position: relative;
+  display: grid;
+  gap: var(--e3);
+  padding: var(--e4) 0 var(--e4) var(--e7);
+}
+.inst__p li::before {
+  content: counter(p);
+  position: absolute;
+  left: 0;
+  top: 15px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cielo);
+  font-family: var(--f-titulo);
+  font-size: var(--t3);
+}
+.inst__p li:not([hidden]) ~ li {
+  border-top: 1px solid var(--gris-200);
+}
+.inst__p b {
+  font-size: var(--t3);
+  line-height: 1.3;
+}
+.inst .boton {
+  width: 100%;
+  margin-top: var(--e2);
+}
+/* Dibujos de cada paso: amarillo es lo que hay que tocar */
+.dib {
+  display: grid;
+  gap: var(--e2);
+  padding: var(--e3);
+  border-radius: var(--r2);
+  background: var(--gris-100);
+  font-weight: 600;
+  font-size: var(--t2);
+  line-height: 1.2;
+}
+.dib > span {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: 42px;
+  border-radius: var(--r2);
+  background: var(--blanco);
+}
+.dib__barra {
+  justify-content: space-between;
+  padding: 0 var(--e1) 0 var(--e4);
+  color: var(--gris);
+}
+.dib .dib__barra {
+  border-radius: var(--r-pildora);
+}
+.dib__barra i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--noche);
+}
+.dib__fila {
+  justify-content: space-between;
+  padding: 0 var(--e3);
+}
+.dib .dib__fila--ini {
+  justify-content: flex-start;
+}
+.dib .dib__fila--gris {
+  color: var(--gris);
+  opacity: 0.75;
+}
+.dib .toca {
+  background: var(--cielo);
+}
+.dib .dib__ok {
+  justify-self: end;
+  padding: 0 var(--e5);
+  border-radius: var(--r-pildora);
+}
+.dib__si {
+  position: relative;
+  width: 46px;
+  height: 27px;
+  border-radius: var(--r-pildora);
+  background: var(--exito);
+}
+.dib__si::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--blanco);
+}
+@media (min-width: 861px) and (max-width: 1080px) {
+  /* Aquí el menú deja poco espacio: queda el ícono y el nombre lo dice el lector de pantalla */
+  .instalar {
+    padding: 0 var(--e4);
+  }
+  .instalar span {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .instalar {
+    min-height: 50px;
+    margin: 0 0 0 auto;
+    padding: 0 var(--e4);
+    gap: var(--e2);
+  }
+}
+@media (max-width: 600px) {
+  /* En el celular sube desde abajo, cerca del dedo */
+  .inst {
+    width: 100%;
+    max-height: 88dvh;
+    margin: auto 0 0;
+    border-radius: var(--r3) var(--r3) 0 0;
+  }
+  @starting-style {
+    .inst[open] {
+      opacity: 1;
+      transform: translateY(100%);
+    }
+  }
+  .inst[open] {
+    transition: transform var(--d3) cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .inst__c {
+    padding: var(--e5) var(--e4) calc(var(--e5) + env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inst[open] {
+    transition: none;
+  }
+}

@@ -1,0 +1,75 @@
+/* Traza: la letra propia de Control (tools/letra.mjs). Tiene un solo grosor: cubre todos los pesos para que no se engorde a la fuerza */
+@font-face {
+  font-family: 'Traza';
+  src: url('../fonts/traza.otf') format('opentype');
+  font-weight: 400 900;
+  font-display: swap;
+}
+/* Única fuente de color, letra, espacio, forma y movimiento. Grafito y naranja: el color que la Facultad usa para Control. */
+:root {
+  --noche: #0c1424;
+  --marino: #152341;
+  --acento: #a34a00;
+  --tenue: #fbefe2;
+  --cielo: #bcd3f2;
+  --hondo: #060b16;
+  --senal: #ff9a1f;
+  --senal-claro: #ffdfb5;
+  --carbon: #3c4354;
+  --gris: #565e70;
+  --gris-400: #959cac;
+  --gris-200: #d5d9e2;
+  --gris-100: #e9ebf1;
+  --niebla: #f5f6f9;
+  --blanco: #ffffff;
+  /* Colores propios de cada red, para sus enlaces */
+  --ig-rosa: #c2255c;
+  --ig-morado: #9b2a9e;
+  --ig-azul: #4a53c9;
+  --azul: #1d5fa8;
+  --azul-claro: #dbe8f5;
+  --exito: #1e7b4f;
+  --peligro: #b3261e;
+  --peligro-claro: #fbe4e1;
+
+  --f-titulo: 'Traza', 'Geist Sans', sans-serif;
+  --f-texto: 'Geist Sans', 'Helvetica Neue', sans-serif;
+
+  --t1: 14px;
+  --t2: 15.5px;
+  --t3: 17px;
+  --t4: 20px;
+  --t5: 24px;
+  --t6: clamp(26px, 3vw, 36px);
+  --t7: clamp(34px, 4.6vw, 58px);
+  --t8: clamp(38px, 21px + 5.2vw, 84px);
+  --t9: clamp(48px, 8.6vw, 112px);
+
+  --hueco-ficha: 44vh;
+  --e1: 4px;
+  --e2: 8px;
+  --e3: 12px;
+  --e4: 16px;
+  --e5: 24px;
+  --e6: 32px;
+  --e7: 48px;
+  --e8: 64px;
+  --e9: 96px;
+  --e10: 128px;
+
+  --r1: 8px;
+  --r2: 14px;
+  --r3: 24px;
+  --r-pildora: 999px;
+
+  --d1: 160ms;
+  --d2: 220ms;
+  --d3: 300ms;
+  --sal: cubic-bezier(0.23, 1, 0.32, 1);
+  --mov: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --z-transito: 19;
+  --z-barra: 20;
+  --z-flota: 25;
+  --z-menu: 30;
+}

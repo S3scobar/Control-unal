@@ -1,0 +1,209 @@
+.flota {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: var(--z-flota);
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  pointer-events: none;
+}
+.flota > * {
+  pointer-events: auto;
+}
+.flota__b {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--cielo);
+  box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--noche) 60%, transparent);
+  transition: transform var(--d1) var(--sal);
+}
+.flota__b:active {
+  transform: scale(0.95);
+}
+.saludo {
+  max-width: 240px;
+  display: flex;
+  align-items: center;
+  border-radius: var(--r2);
+  background: var(--blanco);
+  color: var(--noche);
+  box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--noche) 60%, transparent);
+  transform-origin: 100% 50%;
+  transition:
+    opacity var(--d2) var(--sal),
+    transform var(--d2) var(--sal);
+}
+.saludo__t {
+  padding: var(--e3) var(--e1) var(--e3) var(--e4);
+  font-size: var(--t2);
+  line-height: 1.35;
+}
+.saludo__t b {
+  display: block;
+}
+.saludo__x {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.ayuda {
+  position: fixed;
+  right: 22px;
+  bottom: 104px;
+  z-index: var(--z-flota);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  width: min(400px, 100% - 32px);
+  height: min(560px, 100dvh - 220px);
+  border-radius: var(--r3);
+  background: var(--blanco);
+  box-shadow: 0 28px 70px -20px color-mix(in srgb, var(--noche) 60%, transparent);
+  overflow: hidden;
+  transform-origin: 100% 100%;
+  transition:
+    opacity var(--d2) var(--sal),
+    transform var(--d2) var(--sal);
+}
+@starting-style {
+  .saludo,
+  .ayuda {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.ayuda__cab {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--e3);
+  align-items: center;
+  padding: var(--e3) var(--e2) var(--e3) var(--e4);
+  background: var(--gris-100);
+}
+.ayuda__cab h2 {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: var(--t4);
+  line-height: 1.2;
+}
+.ayuda__cab p {
+  font-size: var(--t1);
+  line-height: 1.3;
+  color: var(--gris);
+}
+.ayuda__x,
+.ayuda__ok {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  transition: transform var(--d1) var(--sal);
+}
+.ayuda__x:active,
+.ayuda__ok:active {
+  transform: scale(0.94);
+}
+.ayuda__chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.globo {
+  max-width: 88%;
+  padding: var(--e3) var(--e4);
+  border-radius: var(--r2);
+  font-size: var(--t2);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.globo p + p {
+  margin-top: var(--e2);
+}
+.globo--ayuda {
+  align-self: flex-start;
+  background: var(--niebla);
+}
+.globo--yo {
+  align-self: flex-end;
+  background: var(--noche);
+  color: var(--blanco);
+}
+.globo__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e1) var(--e4);
+  font-weight: 600;
+}
+.ayuda__chips {
+  display: flex;
+  gap: var(--e2);
+  padding: 0 var(--e4) var(--e3);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ayuda__chips button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--e4);
+  border-radius: var(--r-pildora);
+  background: var(--tenue);
+  font-weight: 600;
+  font-size: var(--t2);
+}
+.ayuda__f {
+  display: flex;
+  gap: var(--e2);
+  padding: var(--e3) var(--e4);
+  border-top: 1px solid var(--gris-200);
+}
+.ayuda__f input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 var(--e4);
+  border: 1px solid var(--gris-400);
+  border-radius: var(--r-pildora);
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--t3);
+}
+.ayuda__f input::placeholder {
+  color: var(--gris);
+  opacity: 1;
+}
+.ayuda__ok {
+  background: var(--cielo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .flota__b:hover {
+    transform: translateY(-3px);
+  }
+  .ayuda__chips button:hover {
+    background: var(--cielo);
+  }
+}
+@media (max-width: 1020px) {
+  .flota {
+    right: 14px;
+    bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+  .flota__b {
+    width: 60px;
+    height: 60px;
+  }
+  .ayuda {
+    right: 16px;
+    bottom: calc(164px + env(safe-area-inset-bottom));
+    height: min(520px, 100dvh - 260px);
+  }
+}

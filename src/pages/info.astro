@@ -1,0 +1,70 @@
+---
+import '../styles/info.css';
+import '../styles/info-calendario.css';
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Calendario from '../components/Calendario.astro';
+import Dudas from '../components/Dudas.astro';
+import Guia from '../components/Guia.astro';
+import Icono from '../components/Icono.astro';
+import info from '../data/info.json';
+import { SITIO } from '../data/sitio.js';
+
+const ICONOS: Record<string, string> = { calendario: 'calendar-days', documento: 'file-text', grafica: 'chart-column', bolsa: 'wallet', manos: 'hand-heart', faq: 'info' };
+const { asesoria } = info;
+const guias = info.categorias.filter((c) => c.id !== 'faq').map((c) => ({
+  ...c, icono: ICONOS[c.icono], guias: info.guias.filter((g) => g.categoria === c.id), dudas: info.faq.filter((f) => f.categoria === c.id),
+}));
+---
+<Base titulo="Trámites UNAL: citas, PAPA y solicitudes · Control" pagina="info"
+  descripcion="Calendario, citas de inscripción, PAPA, créditos, solicitudes y horas de corresponsabilidad de la UNAL Medellín, explicados para estudiantes de Control.">
+  <main class="pagina">
+    <Cabecera titulo="Información general">
+      <div class="info-b">
+        <label class="buscador"><span class="solo-lector">Buscar en la guía estudiantil</span><Icono nombre="search" /><input id="buscar-info" type="search" autocomplete="off" placeholder="Busca PAPA, bolsa, cancelar…" /></label>
+        <p id="conteo-info" role="status"></p>
+      </div>
+      <div class="filtros temas desliza" id="temas" role="group" aria-label="Categorías de información">
+        {info.categorias.map((c) => <button type="button" class="filtro vidrio-osc" data-cat={c.id} aria-pressed={String(c.id === info.categorias[0].id)}><Icono nombre={ICONOS[c.icono]} px={18} />{c.nombre}</button>)}
+      </div>
+    </Cabecera>
+    <div class="ancho">
+      <div class="paneles" id="paneles">
+        {guias.map((c) => (
+          <section class="panel-info" id={c.id} data-panel={c.id} aria-label={c.nombre}>
+            {c.guias.map((g) => <Guia guia={g} icono={c.icono}>{g.calendario && <Calendario calendario={g.calendario} />}</Guia>)}
+            {c.dudas.length > 0 && <Dudas dudas={c.dudas} />}
+          </section>
+        ))}
+        <section class="panel-info" id="faq" data-panel="faq" aria-label="Preguntas Frecuentes">
+          <Dudas dudas={info.faq} principal />
+          <h3 class="sub glosario-t">Glosario y Siglas UNAL</h3>
+          <dl class="glosario">{info.glosario.map((g) => <div data-busca><dt>{g.sigla}</dt><dd>{g.definicion}</dd></div>)}</dl>
+        </section>
+        <div class="hoja nada-info" id="info-nada" hidden>
+          <h2 class="sub">No encontramos resultados</h2>
+          <p>Intenta con términos como citas, PAPA, bolsa o corresponsabilidad.</p>
+          <button type="button" class="boton" id="info-todo">Ver todas las guías</button>
+        </div>
+      </div>
+
+      <section class="oficiales" aria-labelledby="oficiales-t">
+        <h2 class="h" id="oficiales-t">Enlaces oficiales UNAL</h2>
+        <p>Acceso directo a las herramientas institucionales para trámites y consultas académicas.</p>
+        <ul>{info.enlaces.map((e) => <li><a href={e.url} target="_blank" rel="noopener"><b>{e.titulo}</b><span>{e.descripcion}</span></a></li>)}</ul>
+      </section>
+      <aside class="asesoria" aria-labelledby="asesoria-t">
+        <h2 class="sub" id="asesoria-t">{asesoria.titulo}</h2>
+        <p>{asesoria.texto}</p>
+        <a class="boton" href={`mailto:${asesoria.correo}`}>{asesoria.correo}</a>
+        <ul>
+          <li>¿No sabes por dónde empezar? Escríbele a {SITIO.autor.nombre}: <a href={`mailto:${SITIO.autor.correo}`}>{SITIO.autor.correo}</a></li>
+          <li>Teléfono Facultad de Minas: {asesoria.telefono}</li>
+          <li>{asesoria.direccion}</li>
+          <li><a href={asesoria.solicitudes} target="_blank" rel="noopener">Solicitudes estudiantiles de la Facultad de Minas</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+</Base>
+<script>import '../scripts/info.js';</script>

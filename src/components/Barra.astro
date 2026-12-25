@@ -1,0 +1,35 @@
+---
+import '../styles/barra.css';
+import Icono from './Icono.astro';
+interface Props { pagina: string }
+const { pagina } = Astro.props;
+const FIJAS = [
+  { id: 'inicio', url: '/', texto: 'Inicio', icono: 'gauge' },
+  { id: 'avance', url: '/avance', texto: 'Mi avance', icono: 'target' },
+  { id: 'malla', url: '/malla', texto: 'Malla', icono: 'layers' },
+  { id: 'intercampus', url: '/intercampus', texto: 'Rutas', icono: 'route' },
+];
+// En celular estas tres se guardan en «Más»; en computador siguen en la misma fila
+const EXTRAS = [
+  { id: 'convenios', url: '/convenios', texto: 'Convenios', icono: 'handshake' },
+  { id: 'herramientas', url: '/herramientas', texto: 'Herramientas', icono: 'calculator' },
+  { id: 'info', url: '/info', texto: 'Información', icono: 'file-text' },
+];
+const actual = (id: string) => (id === pagina ? 'page' : undefined);
+---
+<header class="barra">
+  <div class="ancho barra__f">
+    <a class="barra__marca vidrio" href="/" aria-label="Control Medellín, ir al inicio">
+      <img src="/img/marca/horizontal.svg" alt="" width="180" height="56" />
+    </a>
+    <button type="button" class="boton instalar" data-instalar aria-label="Instalar la aplicación"><Icono nombre="download" px={20} /><span>Instalar</span></button>
+    <nav class="barra__tabs vidrio" aria-label="Secciones">
+      {FIJAS.map((p) => <a class="tab" data-astro-prefetch="load" href={p.url} aria-current={actual(p.id)}>{p.id === pagina && <span class="tab__fondo"></span>}<Icono nombre={p.icono} />{p.texto}</a>)}
+      <div class="barra__mas" id="barra-mas">
+        {EXTRAS.map((p) => <a class="tab" href={p.url} aria-current={actual(p.id)}>{p.id === pagina && <span class="tab__fondo"></span>}<Icono nombre={p.icono} />{p.texto}</a>)}
+      </div>
+      <button type="button" class="mas-tabs" id="mas" aria-expanded="false" aria-controls="barra-mas" data-actual={EXTRAS.some((p) => p.id === pagina) || undefined}><Icono nombre="ellipsis" />Más</button>
+    </nav>
+  </div>
+</header>
+<script>import '../scripts/barra.js';</script>

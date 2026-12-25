@@ -1,0 +1,78 @@
+---
+import '@fontsource/geist-sans/latin-400.css';
+import '@fontsource/geist-sans/latin-500.css';
+import '@fontsource/geist-sans/latin-600.css';
+import '@fontsource/geist-sans/latin-700.css';
+import '@fontsource/geist-sans/latin-800.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Ayuda from '../components/Ayuda.astro';
+import Bienvenida from '../components/Bienvenida.astro';
+import Barra from '../components/Barra.astro';
+import Instalar from '../components/Instalar.astro';
+import Pie from '../components/Pie.astro';
+import { SITIO } from '../data/sitio.js';
+
+interface Props { titulo: string; descripcion: string; pagina: string; indexar?: boolean }
+const { titulo, descripcion, pagina, indexar = true } = Astro.props;
+const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
+const inicio = new URL('/', Astro.site).href, imagen = new URL('/img/og.jpg', Astro.site).href;
+const { programa, autor } = SITIO;
+// Datos para buscadores (schema.org): qué es el sitio, de qué programa trata y quién lo hizo. No se presenta como oficial.
+const datos = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite', '@id': `${inicio}#web`, url: inicio, name: SITIO.nombre, alternateName: 'Web estudiantil de Ingeniería de Control', inLanguage: 'es-CO',
+      creator: { '@type': 'Person', name: autor.nombre, sameAs: [autor.instagram.url, autor.github] }, about: { '@id': `${inicio}#programa` },
+    },
+    { '@type': 'WebPage', '@id': url, url, name: titulo, description: descripcion, inLanguage: 'es-CO', isPartOf: { '@id': `${inicio}#web` } },
+    {
+      '@type': 'EducationalOccupationalProgram', '@id': `${inicio}#programa`, name: SITIO.programa.nombre, url: programa.enlaces.pagina, identifier: `SNIES ${programa.snies}`,
+      programType: 'Pregrado', educationalCredentialAwarded: programa.titulo, numberOfCredits: programa.creditos, timeToComplete: `P${programa.semestres / 2}Y`, educationalProgramMode: 'presencial',
+      provider: {
+        '@type': 'CollegeOrUniversity', name: 'Facultad de Minas, Universidad Nacional de Colombia, sede Medellín', url: 'https://minas.medellin.unal.edu.co/',
+        address: { '@type': 'PostalAddress', streetAddress: 'Carrera 80 # 65-223', addressLocality: 'Medellín', addressRegion: 'Antioquia', addressCountry: 'CO' },
+      },
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#f5f6f9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:site_name" content={SITIO.nombre} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${programa.nombre}, UNAL Medellín`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="author" content={autor.nombre} />
+    {indexar ? <><link rel="canonical" href={url} /><meta property="og:url" content={url} /><script is:inline type="application/ld+json" set:html={JSON.stringify(datos)} /></> : <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Control" />
+  </head>
+  <body>
+    <Barra pagina={pagina} />
+    <slot />
+    <Pie />
+    <Ayuda saluda={false} />
+    <Bienvenida soloAncho={pagina !== 'inicio'} />
+    <Instalar />
+    <script>
+      import '../scripts/movimiento.js';
+      import '../scripts/instalar.js';
+    </script>
+  </body>
+</html>

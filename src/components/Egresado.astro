@@ -1,0 +1,34 @@
+---
+// Perfil del egresado: seis áreas de desempeño según la página del programa en tarjetas cortas. Los casos son ejemplos; las materias, de la malla.
+import '../styles/perfil.css';
+import Icono from './Icono.astro';
+const AREAS = [
+  { nombre: 'Automatización industrial', icono: 'layers', materias: ['Automatización de Procesos', 'Automatización Integrada'],
+    caso: 'Programas el PLC que arranca, vigila y detiene una línea completa.' },
+  { nombre: 'Modelamiento', icono: 'square-function', materias: ['Identificación de Sistemas', 'Modelamiento: Procesos'],
+    caso: 'Predices cómo responde un reactor antes de tocar una sola válvula.' },
+  { nombre: 'Instrumentación', icono: 'gauge', materias: ['Instrumentación', 'Electrónica Análoga I'],
+    caso: 'Eliges el sensor que mide presión y haces que su señal sea confiable.' },
+  { nombre: 'Redes teleinformáticas', icono: 'monitor', materias: ['Telecomunicaciones', 'Redes Teleinformáticas I'],
+    caso: 'Conectas los equipos de una planta con su centro de supervisión.' },
+  { nombre: 'Proyectos de control', icono: 'chart-column', materias: ['Fundamentos de Proyectos en Ingeniería', 'Proyecto Integrado de Ingeniería'],
+    caso: 'Diriges la modernización de un sistema viejo y justificas su costo.' },
+  { nombre: 'Mantenimiento y diagnóstico', icono: 'shield-check', materias: ['Gestión del Mantenimiento', 'Estimación de Estado'],
+    caso: 'Detectas una falla por sus señales y planeas el arreglo antes del paro.' },
+];
+---
+<section class="sec egresado" id="egresado">
+  <div class="ancho">
+    <div class="sec__cab"><h2 class="h" data-rv>Perfil del egresado</h2><p>Seis cosas que haces como ingeniero(a) de Control, con un ejemplo de cada una.</p></div>
+    <div class="perfil">
+      {AREAS.map((a) => (
+        <article class="area vidrio" data-area>
+          <span class="area__i"><Icono nombre={a.icono} px={22} /></span>
+          <h3 class="sub">{a.nombre}</h3>
+          <p data-caso>{a.caso}</p>
+          <ul class="area__m" role="list" data-materias aria-label="Materias que te preparan">{a.materias.map((m) => <li>{m}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

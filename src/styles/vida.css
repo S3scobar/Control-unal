@@ -1,0 +1,91 @@
+/* Galería en movimiento. Quieta y deslizable a mano por defecto; corre si no se pidió menos movimiento */
+.cintas {
+  --alto: 260px;
+  --giro: 36s;
+  display: grid;
+  gap: var(--e3);
+  margin-top: var(--e7);
+}
+.cinta {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.cinta__t {
+  display: flex;
+  width: max-content;
+}
+.cinta figure {
+  position: relative;
+  flex: none;
+  margin-right: var(--e3);
+  overflow: clip;
+  border-radius: var(--r3);
+}
+.cinta img {
+  display: block;
+  width: auto;
+  height: var(--alto);
+}
+.cinta figcaption {
+  position: absolute;
+  left: var(--e3);
+  bottom: var(--e3);
+  padding: var(--e1) var(--e3);
+  border-radius: var(--r-pildora);
+  font-weight: 600;
+  font-size: var(--t1);
+  white-space: nowrap;
+}
+.cinta__copia,
+.vida__pausa {
+  display: none;
+}
+@media (max-width: 700px) {
+  .cintas {
+    --alto: 180px;
+    --giro: 26s;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cinta {
+    overflow: clip;
+  }
+  .cinta__copia {
+    display: block;
+  }
+  .cinta__t {
+    animation: corre var(--giro) linear infinite;
+  }
+  .cinta:nth-child(2) .cinta__t {
+    animation-direction: reverse;
+  }
+  .cintas--quietas .cinta__t {
+    animation-play-state: paused;
+  }
+  .vida__pausa:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e2);
+    min-height: 44px;
+    margin-top: var(--e4);
+    padding: 0 var(--e4);
+    border-radius: var(--r-pildora);
+    background: var(--blanco);
+    font-weight: 600;
+    font-size: var(--t2);
+    transition: transform var(--d1) var(--sal);
+  }
+  .vida__pausa:active {
+    transform: scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .cinta:hover .cinta__t {
+    animation-play-state: paused;
+  }
+}
+@keyframes corre {
+  to {
+    transform: translateX(-50%);
+  }
+}

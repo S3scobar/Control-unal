@@ -1,0 +1,31 @@
+---
+// Lazo, la ayuda de toda la web. Responde con los datos del sitio, sin enviar nada (src/scripts/ayuda).
+import '../styles/ayuda.css';
+import Icono from './Icono.astro';
+interface Props { saluda: boolean }
+const { saluda } = Astro.props;
+---
+<div class="flota">
+  {saluda && (
+    <div class="saludo" id="saludo" hidden>
+      <button type="button" class="saludo__t" data-ayuda><b>Hola, soy Lazo</b>Pregunta por materias, rutas o trámites</button>
+      <button type="button" class="saludo__x" id="saludo-cerrar" aria-label="Cerrar saludo"><Icono nombre="x" px={18} /></button>
+    </div>
+  )}
+  <button type="button" class="flota__b" id="ayuda-abrir" data-ayuda aria-label="Abrir a Lazo, la ayuda" aria-expanded="false" aria-controls="ayuda"><Icono nombre="message-circle" px={30} /></button>
+</div>
+<section class="ayuda" id="ayuda" aria-labelledby="ayuda-t" hidden>
+  <div class="ayuda__cab">
+    <Icono nombre="message-circle" px={26} />
+    <div><h2 id="ayuda-t">Lazo</h2><p>Te oriento con lo que hay en esta web</p></div>
+    <button type="button" class="ayuda__x" id="ayuda-cerrar" aria-label="Cerrar la ayuda"><Icono nombre="x" /></button>
+  </div>
+  <div class="ayuda__chat" id="ayuda-chat" role="log" aria-live="polite" tabindex="0" aria-label="Conversación con Lazo"></div>
+  <div class="ayuda__chips" id="ayuda-chips"></div>
+  <form class="ayuda__f" id="ayuda-form">
+    <label class="solo-lector" for="ayuda-pregunta">Tu pregunta</label>
+    <input id="ayuda-pregunta" type="text" maxlength="160" autocomplete="off" placeholder="Pregunta por una materia…" />
+    <button type="submit" class="ayuda__ok" aria-label="Preguntar"><Icono nombre="send" px={20} /></button>
+  </form>
+</section>
+<script>import '../scripts/ayuda/panel.js';</script>

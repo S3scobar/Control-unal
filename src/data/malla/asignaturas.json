@@ -1,0 +1,1094 @@
+{
+  "asignaturas": [
+    {
+      "codigo": "1000004-M",
+      "nombre": "Cálculo Diferencial",
+      "creditos": 4,
+      "obligatoria": true,
+      "agrupacion": "matematicas-probabilidad-estadistica",
+      "semestre": 1,
+      "prerrequisitos": []
+    },
+    {
+      "codigo": "1000008-M",
+      "nombre": "Geometría Vectorial y Analítica",
+      "creditos": 4,
+      "obligatoria": true,
+      "agrupacion": "matematicas-probabilidad-estadistica",
+      "semestre": 1,
+      "prerrequisitos": []
+    },
+    {
+      "codigo": "3006829",
+      "nombre": "Química General",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "fisica-quimica",
+      "semestre": 1,
+      "prerrequisitos": []
+    },
+    {
+      "codigo": "3009530",
+      "nombre": "Introducción a la Ingeniería de Control",
+      "creditos": 2,
+      "obligatoria": true,
+      "agrupacion": "basicas-disciplinares",
+      "semestre": 1,
+      "prerrequisitos": []
+    },
+    {
+      "codigo": "1000005-M",
+      "nombre": "Cálculo Integral",
+      "creditos": 4,
+      "obligatoria": true,
+      "agrupacion": "matematicas-probabilidad-estadistica",
+      "semestre": 2,
+      "prerrequisitos": [
+        "1000004-M"
+      ]
+    },
+    {
+      "codigo": "1000003-M",
+      "nombre": "Álgebra Lineal",
+      "creditos": 4,
+      "obligatoria": true,
+      "agrupacion": "matematicas-probabilidad-estadistica",
+      "semestre": 2,
+      "prerrequisitos": [
+        "1000008-M"
+      ]
+    },
+    {
+      "codigo": "1000019-M",
+      "nombre": "Física Mecánica",
+      "creditos": 4,
+      "obligatoria": true,
+      "agrupacion": "fisica-quimica",
+      "semestre": 2,
+      "prerrequisitos": [
+        "1000004-M",
+        "1000008-M"
+      ]
+    },
+    {
+      "codigo": "3010481",
+      "nombre": "Análisis de Circuitos Eléctricos I",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "basicas-disciplinares",
+      "semestre": 2,
+      "prerrequisitos": [
+        "1000004-M"
+      ]
+    },
+    {
+      "codigo": "1000006-M",
+      "nombre": "Cálculo en Varias Variables",
+      "creditos": 4,
+      "obligatoria": true,
+      "agrupacion": "matematicas-probabilidad-estadistica",
+      "semestre": 3,
+      "prerrequisitos": [
+        "1000005-M"
+      ]
+    },
+    {
+      "codigo": "1000007-M",
+      "nombre": "Ecuaciones Diferenciales",
+      "creditos": 4,
+      "obligatoria": true,
+      "agrupacion": "matematicas-probabilidad-estadistica",
+      "semestre": 3,
+      "prerrequisitos": [
+        "1000005-M",
+        "1000003-M"
+      ]
+    },
+    {
+      "codigo": "1000017-M",
+      "nombre": "Física de Electricidad y Magnetismo",
+      "creditos": 4,
+      "obligatoria": true,
+      "agrupacion": "fisica-quimica",
+      "semestre": 3,
+      "prerrequisitos": [
+        "1000019-M",
+        "1000005-M"
+      ]
+    },
+    {
+      "codigo": "3010435",
+      "nombre": "Fundamentos de Programación",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "informatica",
+      "semestre": 3,
+      "prerrequisitos": []
+    },
+    {
+      "codigo": "3010478",
+      "nombre": "Termodinámica General",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "basicas-disciplinares",
+      "semestre": 3,
+      "prerrequisitos": [
+        "1000019-M"
+      ]
+    },
+    {
+      "codigo": "3010651",
+      "nombre": "Estadística I",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "matematicas-probabilidad-estadistica",
+      "semestre": 4,
+      "prerrequisitos": [
+        "1000005-M"
+      ]
+    },
+    {
+      "codigo": "3006905",
+      "nombre": "Matemáticas Especiales",
+      "creditos": 4,
+      "obligatoria": true,
+      "agrupacion": "matematicas-probabilidad-estadistica",
+      "semestre": 4,
+      "prerrequisitos": [
+        "1000007-M"
+      ]
+    },
+    {
+      "codigo": "3006907",
+      "nombre": "Métodos Numéricos",
+      "creditos": 4,
+      "obligatoria": true,
+      "agrupacion": "informatica",
+      "semestre": 4,
+      "prerrequisitos": [
+        "1000005-M",
+        "1000003-M"
+      ]
+    },
+    {
+      "codigo": "3010496",
+      "nombre": "Análisis de Circuitos Eléctricos II",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "basicas-disciplinares",
+      "semestre": 4,
+      "prerrequisitos": [
+        "3010481"
+      ],
+      "correquisitos": [
+        "1000007-M"
+      ]
+    },
+    {
+      "codigo": "3007756",
+      "nombre": "Laboratorio de Circuitos",
+      "creditos": 1,
+      "obligatoria": true,
+      "agrupacion": "basicas-disciplinares",
+      "semestre": 4,
+      "prerrequisitos": [],
+      "correquisitos": [
+        "3010496"
+      ]
+    },
+    {
+      "codigo": "3010408",
+      "nombre": "Fundamentos de Proyectos en Ingeniería",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "proyectos-ingenieria",
+      "semestre": 4,
+      "prerrequisitos": [],
+      "requisitosAvance": [
+        {
+          "componente": "fundamentacion",
+          "porcentaje": 40
+        }
+      ]
+    },
+    {
+      "codigo": "3010421",
+      "nombre": "Señales y Sistemas Lineales",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "sistemas-dinamicos",
+      "semestre": 5,
+      "prerrequisitos": [],
+      "correquisitos": [
+        "3006905"
+      ]
+    },
+    {
+      "codigo": "3010418",
+      "nombre": "Modelamiento: Electromecánica",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "sistemas-dinamicos",
+      "semestre": 5,
+      "prerrequisitos": [
+        "1000017-M",
+        "1000007-M"
+      ]
+    },
+    {
+      "codigo": "3010458",
+      "nombre": "Electrónica Análoga I",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "electronica-telecomunicaciones",
+      "semestre": 5,
+      "prerrequisitos": [
+        "3010496",
+        "3007756"
+      ]
+    },
+    {
+      "codigo": "3010402",
+      "nombre": "Control: Entrada - Salida",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "control",
+      "semestre": 6,
+      "prerrequisitos": [
+        "3010421"
+      ]
+    },
+    {
+      "codigo": "3007354",
+      "nombre": "Identificación de Sistemas",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "sistemas-dinamicos",
+      "semestre": 6,
+      "prerrequisitos": [
+        "3010421",
+        "3010651"
+      ]
+    },
+    {
+      "codigo": "3010457",
+      "nombre": "Electrónica Análoga II",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "electronica-telecomunicaciones",
+      "semestre": 6,
+      "prerrequisitos": [
+        "3010458"
+      ]
+    },
+    {
+      "codigo": "3010483",
+      "nombre": "Electrónica Digital",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "electronica-telecomunicaciones",
+      "semestre": 6,
+      "prerrequisitos": [
+        "3010458"
+      ]
+    },
+    {
+      "codigo": "3010407",
+      "nombre": "Estructuración y Evaluación de Proyectos de Ingeniería",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "proyectos-ingenieria",
+      "semestre": 6,
+      "prerrequisitos": [
+        "3010408"
+      ],
+      "requisitosAvance": [
+        {
+          "componente": "disciplinar",
+          "porcentaje": 20
+        }
+      ]
+    },
+    {
+      "codigo": "3007344",
+      "nombre": "Control: Análisis en Variables de Estado",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "control",
+      "semestre": 7,
+      "prerrequisitos": [
+        "3010402"
+      ]
+    },
+    {
+      "codigo": "3007357",
+      "nombre": "Modelamiento: Procesos",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "sistemas-dinamicos",
+      "semestre": 7,
+      "prerrequisitos": [
+        "3010421",
+        "3006829",
+        "3010478"
+      ]
+    },
+    {
+      "codigo": "3010505",
+      "nombre": "Automatización de Procesos",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "automatizacion-instrumentacion",
+      "semestre": 7,
+      "prerrequisitos": [
+        "3010483"
+      ]
+    },
+    {
+      "codigo": "3010494",
+      "nombre": "Telecomunicaciones",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "electronica-telecomunicaciones",
+      "semestre": 7,
+      "prerrequisitos": [
+        "3010421",
+        "3010483"
+      ]
+    },
+    {
+      "codigo": "3010400",
+      "nombre": "Control: Estructuras SISO",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "control",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010402"
+      ]
+    },
+    {
+      "codigo": "3010412",
+      "nombre": "Instrumentación",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "automatizacion-instrumentacion",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010458"
+      ]
+    },
+    {
+      "codigo": "3010506",
+      "nombre": "Automatización Integrada",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "automatizacion-instrumentacion",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010505"
+      ]
+    },
+    {
+      "codigo": "3010491",
+      "nombre": "Procesadores",
+      "creditos": 3,
+      "obligatoria": true,
+      "agrupacion": "electronica-telecomunicaciones",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010435",
+        "3010483"
+      ]
+    },
+    {
+      "codigo": "3010439",
+      "nombre": "Proyecto Integrado de Ingeniería",
+      "creditos": 4,
+      "obligatoria": true,
+      "agrupacion": "proyectos-ingenieria",
+      "semestre": 9,
+      "prerrequisitos": [
+        "3010407"
+      ],
+      "requisitosAvance": [
+        {
+          "componente": "fundamentacion",
+          "porcentaje": 100
+        },
+        {
+          "componente": "disciplinar",
+          "porcentaje": 70
+        }
+      ]
+    },
+    {
+      "codigo": "3007366",
+      "nombre": "Trabajo de Grado",
+      "creditos": 6,
+      "obligatoria": true,
+      "agrupacion": "trabajo-grado",
+      "semestre": 10,
+      "prerrequisitos": [],
+      "requisitosAvance": [
+        {
+          "componente": "disciplinar",
+          "porcentaje": 80
+        },
+        {
+          "componente": "fundamentacion",
+          "porcentaje": 100
+        }
+      ]
+    },
+    {
+      "codigo": "3010679",
+      "nombre": "Práctica de Extensión",
+      "creditos": 6,
+      "obligatoria": false,
+      "agrupacion": "trabajo-grado",
+      "semestre": 10,
+      "prerrequisitos": [],
+      "requisitosAvance": [
+        {
+          "componente": "disciplinar",
+          "porcentaje": 80
+        },
+        {
+          "componente": "fundamentacion",
+          "porcentaje": 100
+        }
+      ]
+    },
+    {
+      "codigo": "3007367",
+      "nombre": "Cursos de Posgrado",
+      "creditos": 6,
+      "obligatoria": false,
+      "agrupacion": "trabajo-grado",
+      "semestre": 10,
+      "prerrequisitos": [],
+      "requisitosAvance": [
+        {
+          "componente": "disciplinar",
+          "porcentaje": 80
+        },
+        {
+          "componente": "fundamentacion",
+          "porcentaje": 100
+        }
+      ]
+    },
+    {
+      "codigo": "3006906",
+      "nombre": "Matemáticas Discretas",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-fundamentacion",
+      "semestre": 5,
+      "prerrequisitos": [
+        "1000004-M"
+      ]
+    },
+    {
+      "codigo": "3006935",
+      "nombre": "Procesos Estocásticos",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-fundamentacion",
+      "semestre": 5,
+      "prerrequisitos": [
+        "3010651"
+      ]
+    },
+    {
+      "codigo": "3006915",
+      "nombre": "Estadística II",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-fundamentacion",
+      "semestre": 5,
+      "prerrequisitos": [
+        "3010651"
+      ]
+    },
+    {
+      "codigo": "1000020-M",
+      "nombre": "Física de Oscilaciones, Ondas y Óptica",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-fundamentacion",
+      "semestre": 5,
+      "prerrequisitos": [
+        "1000017-M",
+        "1000007-M"
+      ]
+    },
+    {
+      "codigo": "3008953",
+      "nombre": "Física Matemática",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-fundamentacion",
+      "semestre": 5,
+      "prerrequisitos": [
+        "1000006-M",
+        "1000007-M"
+      ]
+    },
+    {
+      "codigo": "1000009-M",
+      "nombre": "Biología General",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-fundamentacion",
+      "semestre": 5,
+      "prerrequisitos": []
+    },
+    {
+      "codigo": "3007022",
+      "nombre": "Ecología General",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-fundamentacion",
+      "semestre": 5,
+      "prerrequisitos": []
+    },
+    {
+      "codigo": "3007309",
+      "nombre": "Ciencia de los Materiales",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-fundamentacion",
+      "semestre": 5,
+      "prerrequisitos": [
+        "3006829"
+      ]
+    },
+    {
+      "codigo": "3010424",
+      "nombre": "Taller de Instrumentación, Control y Automatización",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 9,
+      "prerrequisitos": [
+        "3010412",
+        "3007344"
+      ],
+      "correquisitos": [
+        "3010506"
+      ]
+    },
+    {
+      "codigo": "3010498",
+      "nombre": "Automatización Avanzada",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 9,
+      "prerrequisitos": [],
+      "correquisitos": [
+        "3010506"
+      ]
+    },
+    {
+      "codigo": "3007595",
+      "nombre": "Redes Teleinformáticas I",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 7,
+      "prerrequisitos": []
+    },
+    {
+      "codigo": "3007596",
+      "nombre": "Redes Teleinformáticas II",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3007595"
+      ]
+    },
+    {
+      "codigo": "3007597",
+      "nombre": "Redes Teleinformáticas III",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 9,
+      "prerrequisitos": [
+        "3007596"
+      ]
+    },
+    {
+      "codigo": "3010401",
+      "nombre": "Control Predictivo",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3007344"
+      ],
+      "correquisitos": [
+        "3007354"
+      ]
+    },
+    {
+      "codigo": "3010399",
+      "nombre": "Control Adaptativo",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3007344"
+      ]
+    },
+    {
+      "codigo": "3010509",
+      "nombre": "Control Óptimo",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3007344"
+      ]
+    },
+    {
+      "codigo": "3010406",
+      "nombre": "Estimación de Estado",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3007344"
+      ]
+    },
+    {
+      "codigo": "3009244",
+      "nombre": "Control de Sistemas no Lineales",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3007344"
+      ]
+    },
+    {
+      "codigo": "3010539",
+      "nombre": "Procesamiento de Señales",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 7,
+      "prerrequisitos": [
+        "3010421"
+      ]
+    },
+    {
+      "codigo": "3010489",
+      "nombre": "Modelado de Sistemas Fotovoltaicos",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 7,
+      "prerrequisitos": [
+        "3010457"
+      ]
+    },
+    {
+      "codigo": "3010484",
+      "nombre": "Fundamentos de Electrónica de Potencia",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 7,
+      "prerrequisitos": [
+        "3010457"
+      ]
+    },
+    {
+      "codigo": "3010493",
+      "nombre": "Sistemas en Tiempo Real",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 9,
+      "prerrequisitos": [
+        "3010491"
+      ]
+    },
+    {
+      "codigo": "3010532",
+      "nombre": "Comunicaciones Digitales",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010494"
+      ]
+    },
+    {
+      "codigo": "3006876",
+      "nombre": "Taller V (Electrónica Digital y Microcontroladores)",
+      "creditos": 5,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 7,
+      "prerrequisitos": [
+        "3010458",
+        "3010435"
+      ]
+    },
+    {
+      "codigo": "3009671",
+      "nombre": "Comunicaciones Inalámbricas y Redes de Sensores",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 9,
+      "prerrequisitos": [
+        "3010491",
+        "3010494"
+      ]
+    },
+    {
+      "codigo": "3006844",
+      "nombre": "Fundamentos de Fibras Ópticas",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 7,
+      "prerrequisitos": [
+        "1000020-M",
+        "3010458"
+      ]
+    },
+    {
+      "codigo": "3006850",
+      "nombre": "Instrumentos Ópticos",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 9,
+      "prerrequisitos": [
+        "1000020-M",
+        "3010412"
+      ]
+    },
+    {
+      "codigo": "3010520",
+      "nombre": "Teoría Electromagnética",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 7,
+      "prerrequisitos": [
+        "1000017-M",
+        "1000006-M",
+        "3006905"
+      ]
+    },
+    {
+      "codigo": "3010661",
+      "nombre": "Máquinas Eléctricas I",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010520"
+      ]
+    },
+    {
+      "codigo": "3010662",
+      "nombre": "Máquinas Eléctricas II",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 9,
+      "prerrequisitos": [
+        "3010661"
+      ]
+    },
+    {
+      "codigo": "3010538",
+      "nombre": "Laboratorio de Máquinas Eléctricas",
+      "creditos": 2,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 9,
+      "prerrequisitos": [],
+      "correquisitos": [
+        "3010662"
+      ]
+    },
+    {
+      "codigo": "3007814",
+      "nombre": "Fenómenos de Transporte",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 7,
+      "prerrequisitos": [
+        "1000007-M",
+        "3010478"
+      ]
+    },
+    {
+      "codigo": "3007821",
+      "nombre": "Operaciones de Transferencia de Cantidad de Movimiento",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010402",
+        "3007814"
+      ]
+    },
+    {
+      "codigo": "3007811",
+      "nombre": "Balances de Materia y Energía",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 7,
+      "prerrequisitos": [
+        "3010478"
+      ]
+    },
+    {
+      "codigo": "3007820",
+      "nombre": "Operaciones de Transferencia de Calor",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010402",
+        "3007814"
+      ]
+    },
+    {
+      "codigo": "3007822",
+      "nombre": "Operaciones de Transferencia de Masa",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010402",
+        "3007814"
+      ]
+    },
+    {
+      "codigo": "3006884",
+      "nombre": "Álgebra Lineal Aplicada",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 7,
+      "prerrequisitos": [
+        "1000006-M",
+        "1000003-M"
+      ]
+    },
+    {
+      "codigo": "3006908",
+      "nombre": "Modelamiento Matemático",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 7,
+      "prerrequisitos": [
+        "1000007-M"
+      ]
+    },
+    {
+      "codigo": "3007187",
+      "nombre": "Econometría I",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 7,
+      "prerrequisitos": [
+        "1000003-M",
+        "3010651"
+      ]
+    },
+    {
+      "codigo": "3007188",
+      "nombre": "Econometría II",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3007187"
+      ]
+    },
+    {
+      "codigo": "3006960",
+      "nombre": "Mecánica de Fluidos",
+      "creditos": 4,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 7,
+      "prerrequisitos": [
+        "1000019-M",
+        "1000007-M"
+      ]
+    },
+    {
+      "codigo": "3010436",
+      "nombre": "Gestión del Mantenimiento",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010651"
+      ],
+      "requisitosAvance": [
+        {
+          "componente": "disciplinar",
+          "porcentaje": 70
+        }
+      ]
+    },
+    {
+      "codigo": "3007853",
+      "nombre": "Ingeniería de Software",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 7,
+      "prerrequisitos": [
+        "3010435"
+      ]
+    },
+    {
+      "codigo": "3007744",
+      "nombre": "Programación Orientada a Objetos",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3007853"
+      ]
+    },
+    {
+      "codigo": "3007741",
+      "nombre": "Estructura de Datos",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 9,
+      "prerrequisitos": [
+        "3007744"
+      ]
+    },
+    {
+      "codigo": "3007847",
+      "nombre": "Bases de Datos I",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3007853",
+        "3006906"
+      ]
+    },
+    {
+      "codigo": "3010426",
+      "nombre": "Teoría de Lenguajes de Programación",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010435",
+        "3006906"
+      ]
+    },
+    {
+      "codigo": "3010476",
+      "nombre": "Introducción a la Inteligencia Artificial",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 9,
+      "prerrequisitos": [
+        "3010426",
+        "3010651",
+        "3007847"
+      ]
+    },
+    {
+      "codigo": "3010674",
+      "nombre": "Estrategias de Gestión y Gerencia de Proyectos en Ingeniería",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010407"
+      ]
+    },
+    {
+      "codigo": "3010537",
+      "nombre": "Gestión de Proyectos de Desarrollo y Metodología General Ajustada",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010407"
+      ]
+    },
+    {
+      "codigo": "3010668",
+      "nombre": "Proyectos de Innovación y Desarrollo",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010407"
+      ]
+    },
+    {
+      "codigo": "3010669",
+      "nombre": "Toma de Decisión para el Diseño en Ingeniería",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 8,
+      "prerrequisitos": [
+        "3010407"
+      ]
+    },
+    {
+      "codigo": "3010535",
+      "nombre": "Fundamentos de Ciclo de Vida para Ingeniería",
+      "creditos": 3,
+      "obligatoria": false,
+      "agrupacion": "optativas-disciplinares",
+      "semestre": 10,
+      "prerrequisitos": [
+        "3010439"
+      ]
+    }
+  ]
+}

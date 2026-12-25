@@ -1,0 +1,142 @@
+/* Por qué escogerla: mosaico de piezas, cada una con una sola idea */
+.porque {
+  background:
+    radial-gradient(50% 50% at 10% 10%, color-mix(in srgb, var(--cielo) 55%, transparent), transparent 70%),
+    var(--niebla);
+}
+.mosaico {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--e4);
+  margin-top: var(--e6);
+}
+.pieza {
+  grid-column: span 3;
+  margin: 0;
+  padding: var(--e5);
+  border-radius: var(--r3);
+  background: var(--blanco);
+}
+.pieza--foto {
+  position: relative;
+  grid-column: span 6;
+  grid-row: span 2;
+  min-height: 380px;
+  overflow: clip;
+}
+.pieza--foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pieza--foto figcaption {
+  position: absolute;
+  left: var(--e3);
+  bottom: var(--e3);
+  max-width: calc(100% - var(--e5));
+  padding: var(--e2) var(--e4);
+  border-radius: var(--r2);
+  font-size: var(--t1);
+  font-weight: 600;
+}
+.pieza--noche,
+.pieza--claro {
+  grid-column: span 6;
+  display: flex;
+  align-items: center;
+  gap: var(--e5);
+}
+.pieza--noche {
+  background: var(--noche);
+  color: var(--blanco);
+}
+.pieza--acento {
+  grid-column: span 5;
+  background: var(--acento);
+  color: var(--blanco);
+}
+.pieza__n {
+  flex: none;
+  font-family: var(--f-titulo);
+  font-size: var(--t8);
+  line-height: 1;
+}
+.pieza--noche .pieza__n {
+  color: var(--senal);
+}
+.pieza--acento p + p,
+.pieza--razon h3 + p {
+  margin-top: var(--e3);
+}
+.pieza--razon p {
+  color: var(--gris);
+}
+.pieza--ti {
+  grid-column: span 7;
+}
+.pieza--ti .puntos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e3) var(--e6);
+  margin: var(--e3) 0 0;
+}
+.porque__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e3) var(--e6);
+  margin-top: var(--e5);
+}
+.porque__enlaces a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--acento);
+  font-weight: 600;
+}
+.porque__enlaces span {
+  display: inline-flex;
+  align-items: center;
+  color: var(--gris);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pieza {
+      animation-name: asentar;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes asentar {
+  from {
+    opacity: 0.4;
+    transform: translateY(var(--e5)) scale(0.97);
+  }
+}
+@media (max-width: 960px) {
+  .pieza {
+    grid-column: span 6;
+  }
+  .pieza--foto,
+  .pieza--noche,
+  .pieza--claro,
+  .pieza--acento,
+  .pieza--ti {
+    grid-column: span 12;
+  }
+  .pieza--foto {
+    min-height: 260px;
+  }
+}
+@media (max-width: 620px) {
+  .pieza {
+    grid-column: span 12;
+  }
+  .pieza--ti .puntos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

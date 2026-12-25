@@ -1,0 +1,17 @@
+---
+// Preguntas frecuentes: todas en su panel (principal) y las de cada tema debajo de su guía
+import Icono from './Icono.astro';
+interface Props { dudas: { id: string; categoria: string; pregunta: string; respuesta: string }[]; principal?: boolean }
+const { dudas, principal = false } = Astro.props;
+const Titulo = principal ? 'h2' : 'h3', Pregunta = principal ? 'h3' : 'h4';
+const TEMAS: Record<string, string> = { citas: 'Citas', papa: 'PAPA', creditos: 'Créditos', corresponsabilidad: 'Corresponsabilidad' };
+---
+<section class:list={['dudas', { 'dudas--tema': !principal }]}>
+  <div class="dudas__c"><Titulo class="sub">Preguntas Frecuentes</Titulo><button type="button" class="enlace" data-dudas-todas>Expandir todas</button></div>
+  {dudas.map((f) => (
+    <details class="duda plegable" id={principal ? f.id : undefined} data-busca={principal || undefined}>
+      <summary><span class="duda__p"><small>{TEMAS[f.categoria] ?? f.categoria}</small><Pregunta>{f.pregunta}</Pregunta></span><Icono nombre="chevron-down" /></summary>
+      <p set:html={f.respuesta} />
+    </details>
+  ))}
+</section>

@@ -1,0 +1,308 @@
+{
+  "semestres": [
+    {
+      "semestre": 1,
+      "creditos": 16,
+      "items": [
+        {
+          "tipo": "asignatura",
+          "codigo": "1000004-M"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "1000008-M"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3006829"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3009530"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "libre",
+          "creditos": 3,
+          "nombre": "Libre Elección"
+        }
+      ]
+    },
+    {
+      "semestre": 2,
+      "creditos": 18,
+      "items": [
+        {
+          "tipo": "asignatura",
+          "codigo": "1000005-M"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "1000003-M"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "1000019-M"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010481"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "libre",
+          "creditos": 3,
+          "nombre": "Libre Elección"
+        }
+      ]
+    },
+    {
+      "semestre": 3,
+      "creditos": 18,
+      "items": [
+        {
+          "tipo": "asignatura",
+          "codigo": "1000006-M"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "1000007-M"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "1000017-M"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010435"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010478"
+        }
+      ]
+    },
+    {
+      "semestre": 4,
+      "creditos": 18,
+      "items": [
+        {
+          "tipo": "asignatura",
+          "codigo": "3010651"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3006905"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3006907"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010496"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3007756"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010408"
+        }
+      ]
+    },
+    {
+      "semestre": 5,
+      "creditos": 18,
+      "items": [
+        {
+          "tipo": "asignatura",
+          "codigo": "3010421"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010418"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010458"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "optativas-fundamentacion",
+          "creditos": 3,
+          "nombre": "Optativa de Fundamentación*"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "libre",
+          "creditos": 3,
+          "nombre": "Libre Elección"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "libre",
+          "creditos": 3,
+          "nombre": "Libre Elección"
+        }
+      ]
+    },
+    {
+      "semestre": 6,
+      "creditos": 15,
+      "items": [
+        {
+          "tipo": "asignatura",
+          "codigo": "3010402"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3007354"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010457"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010483"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010407"
+        }
+      ]
+    },
+    {
+      "semestre": 7,
+      "creditos": 18,
+      "items": [
+        {
+          "tipo": "asignatura",
+          "codigo": "3007344"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3007357"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010505"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010494"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "optativas-disciplinares",
+          "creditos": 3,
+          "nombre": "Optativa Disciplinar*"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "libre",
+          "creditos": 3,
+          "nombre": "Libre Elección"
+        }
+      ]
+    },
+    {
+      "semestre": 8,
+      "creditos": 15,
+      "items": [
+        {
+          "tipo": "asignatura",
+          "codigo": "3010400"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010412"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010506"
+        },
+        {
+          "tipo": "asignatura",
+          "codigo": "3010491"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "optativas-disciplinares",
+          "creditos": 3,
+          "nombre": "Optativa Disciplinar*"
+        }
+      ]
+    },
+    {
+      "semestre": 9,
+      "creditos": 19,
+      "items": [
+        {
+          "tipo": "asignatura",
+          "codigo": "3010439"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "optativas-disciplinares",
+          "creditos": 3,
+          "nombre": "Optativa Disciplinar*"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "optativas-disciplinares",
+          "creditos": 3,
+          "nombre": "Optativa Disciplinar*"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "libre",
+          "creditos": 3,
+          "nombre": "Libre Elección"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "libre",
+          "creditos": 3,
+          "nombre": "Libre Elección"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "libre",
+          "creditos": 3,
+          "nombre": "Libre Elección"
+        }
+      ]
+    },
+    {
+      "semestre": 10,
+      "creditos": 16,
+      "items": [
+        {
+          "tipo": "asignatura",
+          "codigo": "3007366"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "libre",
+          "creditos": 3,
+          "nombre": "Libre Elección"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "libre",
+          "creditos": 3,
+          "nombre": "Libre Elección"
+        },
+        {
+          "tipo": "bolsa",
+          "agrupacion": "libre",
+          "creditos": 4,
+          "nombre": "Libre Elección"
+        }
+      ]
+    }
+  ]
+}

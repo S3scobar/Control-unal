@@ -1,0 +1,311 @@
+/* La malla, igual a la de Sistemas: columnas por semestre, franja de color con los créditos y relaciones al pasar el cursor */
+.pagina--llena {
+  padding-bottom: 0;
+}
+.de--fundamentacion {
+  --color: var(--acento);
+}
+.de--disciplinar {
+  --color: var(--noche);
+}
+.de--libre {
+  --color: var(--cielo);
+}
+
+
+/* Drive, avance y títulos */
+.mallas {
+  width: min(1500px, 100% - 40px);
+  margin-inline: auto;
+  padding: var(--e7) 0 var(--e8);
+}
+.progreso__i {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--r2);
+  background: var(--cielo);
+}
+.progreso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e3) var(--e4);
+  padding: var(--e4) var(--e5);
+  border-radius: var(--r2);
+  background: var(--blanco);
+}
+.progreso__i {
+  width: 42px;
+  height: 42px;
+  background: var(--exito);
+  color: var(--blanco);
+}
+.progreso--invita .progreso__i {
+  background: var(--gris-100);
+  color: inherit;
+}
+.progreso p {
+  flex: 1 1 260px;
+}
+.progreso p > * {
+  display: block;
+}
+.progreso b span {
+  display: inline;
+}
+.progreso > a:not(.boton) {
+  font-weight: 600;
+}
+.interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: 44px;
+  padding: 0 var(--e4);
+  border: 1.5px solid var(--gris-400);
+  border-radius: var(--r-pildora);
+  font-weight: 600;
+  font-size: var(--t2);
+}
+.interruptor i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gris-400);
+}
+.interruptor[aria-pressed='true'] {
+  border-color: var(--exito);
+}
+.interruptor[aria-pressed='true'] i {
+  background: var(--exito);
+}
+.centro {
+  display: grid;
+  justify-items: center;
+  gap: var(--e2);
+  margin-top: var(--e7);
+  text-align: center;
+}
+.centro > p:first-child {
+  font-weight: 600;
+  color: var(--gris);
+}
+.sugerida {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  margin-top: var(--e2);
+  padding: var(--e2) var(--e4);
+  border: 1px solid var(--gris-200);
+  border-radius: var(--r3);
+  background: var(--blanco);
+  font-size: var(--t2);
+  line-height: 1.4;
+}
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--e2) var(--e5);
+  margin: var(--e5) 0;
+  font-size: var(--t2);
+}
+.leyenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+}
+.leyenda i {
+  width: 16px;
+  height: 16px;
+}
+.leyenda__p {
+  border-radius: 50%;
+  background: var(--color);
+}
+.leyenda__p--aprobada {
+  background: var(--exito);
+}
+.leyenda__a {
+  border: 3px solid var(--cielo);
+  border-radius: var(--e1);
+}
+.leyenda__a--abre {
+  border-color: var(--azul);
+}
+.leyenda__a--curso {
+  border: 2px dashed var(--acento);
+}
+
+/* La rejilla */
+.marco-malla {
+  padding: var(--e4);
+  border-radius: var(--r3);
+  background: var(--blanco);
+  box-shadow: 0 14px 30px -20px color-mix(in srgb, var(--noche) 60%, transparent);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: var(--e2);
+  min-width: 1740px;
+}
+.semestre {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--e2);
+  border-radius: var(--r2);
+  background: var(--niebla);
+}
+.semestre header {
+  padding: var(--e3) var(--e1) var(--e2);
+  border-bottom: 2px solid var(--gris-200);
+  text-align: center;
+}
+.semestre h3 {
+  font-family: var(--f-texto);
+  font-weight: 800;
+  font-size: var(--t2);
+}
+.semestre header p {
+  font-size: var(--t1);
+  font-weight: 600;
+  color: var(--gris);
+}
+.semestre ul {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e2) var(--e2) 0;
+}
+.semestre [data-al-final]:last-child {
+  margin-top: auto;
+}
+.materia {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px;
+  grid-template-rows: 1fr auto;
+  width: 100%;
+  min-height: 80px;
+  border-radius: var(--r1);
+  background: var(--blanco);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--noche) 28%, transparent);
+  overflow: hidden;
+  transition:
+    opacity var(--d2) ease,
+    transform var(--d1) var(--sal);
+}
+.materia__n {
+  padding: var(--e2) var(--e1) var(--e2) var(--e2);
+  font-weight: 500;
+  font-size: var(--t1);
+  line-height: 1.2;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.materia__c {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  display: grid;
+  place-items: center;
+  background: var(--color);
+  color: var(--blanco);
+  font-family: var(--f-titulo);
+  font-size: var(--t3);
+}
+.materia.de--libre .materia__c {
+  color: var(--noche);
+}
+.materia__k {
+  padding: 0 var(--e2);
+  background: var(--gris-200);
+  font-family: var(--f-texto);
+  font-weight: 600;
+  font-size: var(--t1);
+  white-space: nowrap;
+}
+.materia--bolsa .materia__k {
+  background: var(--gris-100);
+  font-style: italic;
+}
+
+/* Aprobadas y en curso */
+.rejilla:not([data-limpia]) .materia[data-estado='aprobada'] {
+  background: color-mix(in srgb, var(--color) 20%, var(--blanco));
+}
+.rejilla:not([data-limpia]) .materia[data-estado='aprobada'] .materia__k::after {
+  content: ' ✓';
+  color: var(--exito);
+}
+.rejilla:not([data-limpia]) .materia[data-estado='cursando'] {
+  outline: 2px dashed var(--acento);
+  outline-offset: -2px;
+}
+.rejilla:not([data-limpia]) .materia[data-estado='cursando'] .materia__k {
+  background: var(--tenue);
+}
+
+/* Al pasar el cursor o elegir, el resto se atenúa y se marcan las relaciones */
+.rejilla[data-marcada] .materia:not([data-rol]) {
+  opacity: 0.25;
+}
+.rejilla .materia[data-rol] {
+  z-index: 1;
+  transform: translateY(-2px);
+  outline: 3px solid var(--marca);
+  outline-offset: 1px;
+}
+.materia[data-rol='elegida'] {
+  --marca: var(--noche);
+  --rotulo: 'Esta materia';
+}
+.materia[data-rol='previa'] {
+  --marca: var(--cielo);
+  --rotulo: 'Prerrequisito';
+}
+.materia[data-rol='abre'] {
+  --marca: var(--azul);
+  --rotulo: 'Te abre';
+}
+.rejilla .materia[data-rol] .materia__k {
+  background: var(--marca);
+  color: var(--blanco);
+  font-style: normal;
+}
+.rejilla .materia[data-rol='previa'] .materia__k {
+  color: var(--noche);
+}
+.materia[data-rol] .materia__k > span {
+  display: none;
+}
+.rejilla .materia[data-rol] .materia__k::after {
+  content: var(--rotulo);
+  color: inherit;
+}
+.mallas__ayuda {
+  max-width: 62em;
+  margin: var(--e4) auto 0;
+  font-size: var(--t2);
+  text-align: center;
+  color: var(--gris);
+}
+@media (hover: hover) and (pointer: fine) {
+  .materia:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 720px) {
+  .mallas {
+    width: calc(100% - 32px);
+    padding-top: var(--e6);
+  }
+  .progreso .boton {
+    width: 100%;
+  }
+}

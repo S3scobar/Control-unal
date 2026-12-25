@@ -1,0 +1,22 @@
+---
+// La entrada: el nombre en la letra propia sobre la planta real del laboratorio
+import '../styles/portada.css';
+import Foto from './Foto.astro';
+import { SITIO } from '../data/sitio.js';
+const { programa: p } = SITIO;
+const FICHA = [['Título', p.titulo], ['Duración', `${p.semestres} semestres`], ['Créditos', p.creditos], ['Modalidad', 'Presencial y diurna']];
+---
+<section class="portada" id="portada">
+  <div class="ancho">
+    <div class="portada__marco">
+      <Foto nombre={'planta'} primera />
+      <div class="portada__texto">
+        <h1 class="portada__t">Ingeniería <span>de Control</span></h1>
+        <p class="portada__p">Haz que las máquinas y los procesos se porten como deben: modelar, automatizar, instrumentar y comunicar. En la Facultad de Minas, UNAL Medellín.</p>
+      </div>
+      <dl class="portada__ficha vidrio">
+        {FICHA.map(([que, valor]) => <div><dt>{que}</dt><dd>{valor}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,90 @@
+/* Historia del programa. Por defecto es una fila que se desliza; en pantallas grandes la mueve el scroll */
+.historia {
+  --ficha: 340px;
+  padding-block: var(--e8);
+  background:
+    radial-gradient(50% 60% at 85% 20%, color-mix(in srgb, var(--acento) 55%, transparent), transparent 70%),
+    var(--noche);
+  color: var(--blanco);
+}
+.historia__marco {
+  container-type: inline-size;
+}
+.historia .sec__cab p {
+  color: var(--gris-200);
+}
+.historia__tira {
+  display: flex;
+  margin: var(--e7) 0 0;
+  padding: 0 0 var(--e3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.historia :focus-visible {
+  outline-color: var(--cielo);
+}
+.hito {
+  position: relative;
+  flex: none;
+  width: min(var(--ficha), 80cqw);
+  padding: var(--e6) var(--e6) 0 0;
+  scroll-snap-align: start;
+  border-top: 2px solid color-mix(in srgb, var(--cielo) 40%, transparent);
+}
+/* El nodo de cada año sobre la línea, cortado como las pistas de la letra */
+.hito::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  background: var(--senal);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+.hito__a {
+  font-family: var(--f-titulo);
+  font-size: var(--t8);
+  line-height: 1;
+  color: var(--senal);
+}
+.hito h3 {
+  margin-top: var(--e4);
+}
+.hito h3 + p {
+  margin-top: var(--e2);
+  color: var(--gris-200);
+}
+/* El scroll recorre los años: la sección se queda fija y la fila avanza */
+@media (prefers-reduced-motion: no-preference) and (min-width: 861px) and (min-height: 660px) {
+  @supports (animation-timeline: view()) {
+    .historia {
+      height: 260vh;
+      padding-block: 0;
+      view-timeline: --historia block;
+    }
+    .historia__fijo {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      height: 100vh;
+      padding-top: var(--e8);
+      overflow: clip;
+    }
+    .historia__tira {
+      width: max-content;
+      overflow: visible;
+      animation-name: avanzar;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --historia;
+      animation-range: contain 4% contain 96%;
+    }
+  }
+}
+@keyframes avanzar {
+  to {
+    transform: translateX(calc(100cqw - 100%));
+  }
+}

@@ -1,0 +1,48 @@
+---
+// Un convenio completo, plegado. Todo va en el HTML: se puede leer y encontrar sin JavaScript
+import Icono from './Icono.astro';
+interface Enlace { texto: string; url: string; principal?: boolean }
+interface Datos {
+  id: string; nombre: string; tipo: string; categoria: string; icono: string; resumen: string; queEs: string;
+  quienes: string[]; incluye: string[]; requisitos: string[]; pasos: { titulo: string; texto: string }[]; enlaces: Enlace[];
+  alianzasIntro?: string; alianzas?: { nombre: string; tipo: string; descripcion: string; url: string; btnTexto: string }[];
+  soporte?: { texto: string; correo?: string }; consejos?: string[]; porConfirmar?: string[]; fuentes: { titulo: string; url: string }[];
+}
+interface Props { ficha: Datos; tipo: string }
+const { ficha: f, tipo } = Astro.props;
+const ICONOS: Record<string, string> = { fantasma: 'bot', birrete: 'graduation-cap', funcion: 'square-function', documento: 'file-text', cubo: 'box', codigo: 'code', terminal: 'terminal', nota: 'music', manos: 'hand-heart', alianza: 'handshake' };
+const bloques = [['Quién puede usarlo', 'users', f.quienes], ['Qué incluye', 'box', f.incluye], ['Qué necesitas', 'check', f.requisitos]] as [string, string, string[]][];
+const avisos = [['Consejos', 'info', f.consejos ?? []], ['Por confirmar', 'triangle-alert', f.porConfirmar ?? []]] as [string, string, string[]][];
+---
+<details class="conv plegable" id={f.id} data-tipo={f.tipo}>
+  <summary>
+    <span class={`conv__i conv__i--${f.icono}`}><Icono nombre={ICONOS[f.icono]} px={30} /></span>
+    <span class="conv__c">
+      <span class="conv__e"><b data-tipo={f.tipo}>{tipo}</b>{f.categoria}</span>
+      <h2>{f.nombre}</h2>
+      <span>{f.resumen}</span>
+    </span>
+    <Icono nombre="chevron-down" />
+  </summary>
+  <div class="conv__d">
+    <p class="conv__q">{f.queEs}</p>
+    {f.alianzas && (
+      <section>
+        <h3>Alianzas y entidades</h3>
+        {f.alianzasIntro && <p>{f.alianzasIntro}</p>}
+        <ul class="aliados">{f.alianzas.map((a) => <li><small>{a.tipo}</small><b>{a.nombre}</b><p>{a.descripcion}</p><a class="boton boton--oscuro" href={a.url} target="_blank" rel="noopener">{a.btnTexto}</a></li>)}</ul>
+      </section>
+    )}
+    <div class="conv__b">
+      {bloques.filter(([, , l]) => l.length).map(([t, icono, l]) => <section><h3><Icono nombre={icono} px={20} />{t}</h3><ul class="puntos">{l.map((x) => <li>{x}</li>)}</ul></section>)}
+    </div>
+    <section>
+      <h3>Cómo activarlo</h3>
+      <ol class="pasos">{f.pasos.map((p) => <li><b>{p.titulo}</b><p>{p.texto}</p></li>)}</ol>
+    </section>
+    <ul class="conv__l">{f.enlaces.map((e) => <li><a class:list={['boton', { 'boton--claro': !e.principal }]} href={e.url} target="_blank" rel="noopener">{e.texto}</a></li>)}</ul>
+    {f.soporte && <p class="conv__s"><b>Soporte:</b> {f.soporte.texto} {f.soporte.correo && <a href={`mailto:${f.soporte.correo}`}>{f.soporte.correo}</a>}</p>}
+    {avisos.filter(([, , l]) => l.length).map(([t, icono, l]) => <section class:list={['conv__a', { 'conv__a--ojo': t !== 'Consejos' }]}><h3><Icono nombre={icono} px={20} />{t}</h3><ul class="puntos">{l.map((x) => <li>{x}</li>)}</ul></section>)}
+    <p class="conv__f"><b>Fuentes:</b> {f.fuentes.map((x, i) => <>{i > 0 && ', '}<a href={x.url} target="_blank" rel="noopener">{x.titulo}</a></>)}.</p>
+  </div>
+</details>

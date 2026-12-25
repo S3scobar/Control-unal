@@ -1,0 +1,295 @@
+/* Ficha que sube desde abajo */
+.detalle {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  z-index: var(--z-flota);
+  width: min(980px, 100% - 24px);
+  max-height: 46vh;
+  padding: var(--e5) var(--e5);
+  border-top: 8px solid var(--color);
+  border-radius: var(--r3);
+  background: var(--blanco);
+  box-shadow: 0 -10px 40px -6px color-mix(in srgb, var(--noche) 50%, transparent);
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform: translateX(-50%);
+  transition:
+    transform var(--d2) var(--sal),
+    opacity var(--d2) var(--sal);
+}
+@starting-style {
+  .detalle {
+    opacity: 0;
+    transform: translate(-50%, 24px);
+  }
+}
+body:has(.detalle:not([hidden])) {
+  padding-bottom: var(--hueco-ficha);
+}
+.detalle__x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gris-100);
+}
+.detalle__k {
+  font-size: var(--t2);
+  font-weight: 600;
+  color: var(--gris);
+}
+.detalle__t {
+  padding-right: var(--e7);
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: var(--t6);
+  line-height: 1.1;
+}
+.detalle__t:focus {
+  outline: none;
+}
+.etiquetas,
+.fichas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+.etiquetas {
+  margin-top: var(--e3);
+}
+.etiquetas li {
+  padding: var(--e1) var(--e3);
+  border-radius: var(--r-pildora);
+  background: var(--gris-100);
+  font-weight: 600;
+  font-size: var(--t2);
+}
+.etiquetas li:first-child {
+  background: var(--color);
+  color: var(--blanco);
+}
+.de--libre .etiquetas li:first-child {
+  color: var(--noche);
+}
+.detalle__e {
+  margin-top: var(--e3);
+  font-weight: 600;
+  color: var(--exito);
+}
+.detalle__c {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--e4) var(--e6);
+  margin-top: var(--e4);
+}
+.detalle h4 {
+  margin-bottom: var(--e2);
+  font-size: var(--t2);
+  color: var(--gris);
+}
+.detalle__c > .boton {
+  justify-self: start;
+}
+.detalle__q {
+  grid-column: 1 / -1;
+  padding: var(--e3) var(--e4);
+  border-radius: var(--r2);
+  background: var(--tenue);
+}
+.ficha-m {
+  min-height: 44px;
+  padding: var(--e1) var(--e3);
+  border: 2px solid var(--azul);
+  border-radius: var(--r2);
+  font-weight: 600;
+  font-size: var(--t2);
+  line-height: 1.25;
+}
+.ficha-m--previa {
+  border-color: var(--cielo);
+}
+.ficha-m small {
+  font-weight: 400;
+  font-size: var(--t1);
+  color: var(--gris);
+}
+
+/* Asignaturas por componente */
+.asignaturas {
+  padding: var(--e4) 0 var(--e9);
+  background: var(--gris-100);
+}
+.asignaturas .buscador {
+  margin: var(--e5) auto;
+}
+.pestanas,
+.agrupaciones,
+.resumen,
+.paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e2);
+}
+.pestana {
+  min-height: 48px;
+  padding: 0 var(--e5);
+  border: 2px solid var(--color);
+  border-radius: var(--r-pildora);
+  background: var(--blanco);
+  font-family: var(--f-texto);
+  font-size: var(--t2);
+}
+.pestana[aria-pressed='true'] {
+  background: var(--color);
+  color: var(--blanco);
+}
+.pestana.de--libre[aria-pressed='true'] {
+  color: var(--noche);
+}
+.agrupaciones {
+  margin-top: var(--e4);
+}
+.resumen {
+  gap: var(--e2) var(--e5);
+  margin: var(--e5) 0 var(--e4);
+}
+.resumen__o {
+  color: var(--peligro);
+}
+.resumen__p {
+  color: var(--azul);
+}
+.tipos {
+  display: inline-flex;
+  border: 2px solid var(--noche);
+  border-radius: var(--r-pildora);
+  background: var(--blanco);
+  overflow: hidden;
+}
+.tipos button {
+  min-height: 40px;
+  padding: 0 var(--e3);
+  font-weight: 600;
+  font-size: var(--t2);
+}
+.tipos button[aria-pressed='true'] {
+  background: var(--noche);
+  color: var(--blanco);
+}
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--e3);
+}
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--e3);
+  width: 100%;
+  height: 100%;
+  padding: var(--e4) var(--e4) var(--e3) var(--e5);
+  border-radius: var(--r2);
+  background: var(--blanco);
+  overflow: hidden;
+  transition: transform var(--d1) var(--sal);
+}
+.tarjeta::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 8px;
+  background: var(--color);
+}
+.tarjeta__n {
+  font-weight: 600;
+  line-height: 1.25;
+}
+.tarjeta__p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e2);
+  font-size: var(--t2);
+  color: var(--gris);
+}
+.tarjeta__c {
+  min-width: 32px;
+  padding: 0 var(--e2);
+  border-radius: var(--r1);
+  background: var(--color);
+  color: var(--blanco);
+  font-family: var(--f-titulo);
+  text-align: center;
+}
+[data-estado='aprobada'] > .tarjeta .tarjeta__n::after {
+  content: ' ✓';
+  color: var(--exito);
+}
+[data-estado='cursando'] > .tarjeta {
+  background: var(--tenue);
+}
+.nada--caja {
+  padding: var(--e6);
+  border-radius: var(--r2);
+  background: var(--blanco);
+  text-align: center;
+}
+.paginacion {
+  margin-top: var(--e5);
+}
+.paginacion button {
+  min-width: 44px;
+  height: 44px;
+  border: 2px solid var(--noche);
+  border-radius: var(--r-pildora);
+  background: var(--blanco);
+  font-weight: 600;
+  text-align: center;
+}
+.paginacion button[aria-current] {
+  background: var(--noche);
+  color: var(--blanco);
+}
+.paginacion button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.paginacion p {
+  width: 100%;
+  font-size: var(--t2);
+  text-align: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta:hover {
+    transform: translateY(-2px);
+  }
+  .ficha-m:hover {
+    background: var(--niebla);
+  }
+}
+@media (max-width: 1020px) {
+  .detalle {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  body:has(.detalle:not([hidden])) .flota {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .detalle {
+    max-height: 58vh;
+    padding: var(--e4);
+  }
+  .detalle__c {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,32 @@
+---
+// Fechas del periodo. El estado de cada una se calcula en el navegador (src/scripts/info.js)
+import Icono from './Icono.astro';
+interface Fila { actividad: string; aplica?: string; inicio?: string | null; fin: string | null; nota?: string }
+interface Props { calendario: { periodo: string; nota: string; fuente: { texto: string; url: string }; grupos: { id: string; titulo: string; filas: Fila[] }[] } }
+const { calendario: c } = Astro.props;
+const partes = (f: string) => { const d = new Date(`${f}T12:00:00Z`), de = (o: Intl.DateTimeFormatOptions) => d.toLocaleDateString('es-CO', { ...o, timeZone: 'UTC' }); return { dia: `${de({ day: 'numeric' })} ${de({ month: 'short' }).replace('.', '')}`, anio: de({ year: 'numeric' }) }; };
+const cuadros = ({ inicio, fin }: Fila) => (fin ? [...(inicio ? [['Desde', inicio]] : []), [inicio ? 'Hasta' : 'Fecha límite', fin]] : []).map(([rotulo, f]) => ({ rotulo, ...partes(f) }));
+const FILTROS = [['', 'Todas'], ['vigente', 'Vigentes'], ['paso', 'Finalizadas']];
+---
+<div id="cal-cerca" hidden><h3 class="hoja__t"><Icono nombre="clock" />Próximos vencimientos</h3><ul class="cerca"></ul></div>
+<div class="filtros cal-f" role="group" aria-label="Filtrar el calendario" data-solo-js>{FILTROS.map(([v, t], i) => <button type="button" class="filtro" data-cal-filtro={v} aria-pressed={String(i === 0)}>{t}<b></b></button>)}</div>
+{c.grupos.map((g) => (
+  <section data-cal-grupo>
+    <h3 class="hoja__t"><Icono nombre="calendar-days" />{g.titulo}</h3>
+    <ul class="fechas">
+      {g.filas.map((f) => (
+        <li data-inicio={f.inicio} data-fin={f.fin}>
+          <div class="fechas__t"><b>{f.actividad}</b>{f.nota && <small>{f.nota}</small>}{f.aplica && <small class="fechas__a">Aplica a {f.aplica}</small>}</div>
+          <div class="fechas__e"><b data-sello></b><small data-falta></small></div>
+          <div class="fechas__d">
+            {cuadros(f).map((x) => <span><small>{x.rotulo}</small><b>{x.dia}</b><small>{x.anio}</small></span>)}
+            {f.inicio && f.fin && <i class="fechas__b" aria-hidden="true"><i></i></i>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}
+<p class="nada" id="cal-nada" hidden>No hay fechas en ese estado para el periodo {c.periodo}.</p>
+<p class="nota">{c.nota}</p>
+<a class="fuente" href={c.fuente.url} target="_blank" rel="noopener"><Icono nombre="file-text" px={20} />{c.fuente.texto}</a>

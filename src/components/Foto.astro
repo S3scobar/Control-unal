@@ -1,0 +1,8 @@
+---
+// Foto real con su texto alternativo y sus medidas (src/data/fotos.js)
+import { FOTOS } from '../data/fotos.js';
+interface Props { nombre: keyof typeof FOTOS; class?: string; primera?: boolean }
+const { nombre, class: clase, primera = false } = Astro.props;
+const { alt, ancho, alto } = FOTOS[nombre];
+---
+<img class={clase} src={`/img/fotos/${nombre}.webp`} alt={alt} width={ancho} height={alto} loading={primera ? 'eager' : 'lazy'} fetchpriority={primera ? 'high' : undefined} decoding="async" />
