@@ -111,8 +111,10 @@ describe('secciones heredadas de Sistemas', () => {
     for (const a of json('src/data/malla/asignaturas.json').asignaturas) assert.ok(h.includes(a.codigo) && visible(h).includes(a.nombre), a.codigo);
     contiene(h, ['id="rejilla"', 'id="catalogo"', 'id="buscar-materia"', 'id="detalle"']);
   });
-  test('rutas: usa el intercampus compartido de Minas', () => {
-    contiene(html('intercampus'), ['<intercampus-unal', 'https://ingenieria-de-minas-y-metalurgia.github.io/Minas/intercampus/widget.js']);
+  test('rutas: todos los horarios del semestre', () => {
+    const texto = visible(html('intercampus')), d = json('src/data/intercampus.json');
+    contiene(texto, d.rutas.flatMap((r) => r.franjas.flatMap((f) => f.horarios)));
+    contiene(texto, ['Robledo', 'El Volador', 'Río', 'Hospital', 'Suramericana', 'Caribe', d.semestre]);
   });
   test('convenios: los mismos diez de Sistemas, con sus pasos en la página', () => {
     const { convenios } = json('src/data/convenios/indice.json');

@@ -1,7 +1,7 @@
 /* Service worker: hace instalable la web y deja ver lo último guardado sin internet. Cómo lo hace:
    lo pedido hace menos de 5 minutos sale de la copia; lo demás va a la red y, si no hay, se usa la última copia.
    Al recargar se pide todo de nuevo. No toca nada de otros dominios. */
-const CACHE = 'control-v2';
+const CACHE = 'control-v1';
 const RECIENTE = 5 * 60 * 1000;
 const MAXIMO = 150; // cada versión publicada trae archivos con otro nombre: los más viejos se van
 let recargadoEn = 0;
@@ -38,9 +38,7 @@ self.addEventListener('message', (e) => { if (Array.isArray(e.data)) e.waitUntil
 
 self.addEventListener('fetch', (e) => {
   const peticion = e.request;
-  // El intercampus viene de la web de Minas: se guarda también para verlo sin internet
-  const propia = new URL(peticion.url).origin === location.origin || peticion.url.startsWith('https://ingenieria-de-minas-y-metalurgia.github.io/Minas/');
-  if (peticion.method !== 'GET' || !propia) return;
+  if (peticion.method !== 'GET' || new URL(peticion.url).origin !== location.origin) return;
   if (peticion.mode === 'navigate' && ['reload', 'no-cache'].includes(peticion.cache)) recargadoEn = Date.now();
 
   e.respondWith((async () => {
@@ -49,7 +47,7 @@ self.addEventListener('fetch', (e) => {
     if (hora > recargadoEn && Date.now() - hora < RECIENTE) return guardada;
     try {
       const respuesta = await fetch(peticion);
-      if (respuesta.status === 200 && (respuesta.type === 'basic' || respuesta.type === 'cors')) e.waitUntil(guardar(peticion, respuesta.clone()).catch(() => {}));
+      if (respuesta.status === 200 && respuesta.type === 'basic') e.waitUntil(guardar(peticion, respuesta.clone()).catch(() => {}));
       return respuesta;
     } catch (error) {
       const copia = guardada || (await caches.match(peticion, { ignoreSearch: true })) || (peticion.mode === 'navigate' && (await caches.match('/')));

@@ -11,7 +11,7 @@ const guiones = () => archivos('src', ['.js', '.astro']);
 test('estructura: cada cosa en su carpeta', () => {
   const ESPERADOS = [
     'src/layouts/Base.astro', 'src/components/Barra.astro', 'src/components/Pie.astro', 'src/components/Letras.astro', 'src/components/Icono.astro',
-    'src/data/sitio.js', 'src/data/info.json', 'src/data/convenios/indice.json',
+    'src/data/sitio.js', 'src/data/info.json', 'src/data/intercampus.json', 'src/data/convenios/indice.json',
     'src/data/malla/asignaturas.json', 'src/data/malla/plan.json', 'src/data/malla/componentes.json',
     'src/styles/tokens.css', 'src/styles/base.css', 'src/scripts/calculos.js', 'src/scripts/memoria.js',
     'src/scripts/avance/lector.js', 'src/scripts/malla/camino.js', 'src/scripts/ayuda/respuestas.js',
