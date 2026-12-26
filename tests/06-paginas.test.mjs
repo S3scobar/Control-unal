@@ -111,8 +111,8 @@ describe('secciones heredadas de Sistemas', () => {
     for (const a of json('src/data/malla/asignaturas.json').asignaturas) assert.ok(h.includes(a.codigo) && visible(h).includes(a.nombre), a.codigo);
     contiene(h, ['id="rejilla"', 'id="catalogo"', 'id="buscar-materia"', 'id="detalle"']);
   });
-  test('rutas: muestra la vista compartida de Minas Medellín', () => {
-    contiene(html('intercampus'), ['<iframe', 'https://minas-medellin.vercel.app/compartido/rutas?acento=ff9a1f']);
+  test('rutas: muestra su copia de la vista de Minas Medellín', () => {
+    contiene(html('intercampus'), ['<iframe', '/rutas-minas#acento=ff9a1f']);
   });
   test('convenios: los mismos diez de Sistemas, con sus pasos en la página', () => {
     const { convenios } = json('src/data/convenios/indice.json');
