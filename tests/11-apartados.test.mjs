@@ -8,7 +8,7 @@ const APARTADOS = {
   '/': [['#portada', 70], ['#frentes', 300], ['#historia', 350], ['#egresado', 600], ['#porque', 350], ['#grupos', 250], ['#representacion', 150], ['#vida', 40], ['#app', 60]],
   '/malla': [['#malla', 900], ['#asignaturas', 300]],
   '/avance': [['main', 300]],
-  '/intercampus': [['main', 600]],
+  '/intercampus': [['main', 60]],
   '/convenios': [['#lista', 1000]],
   '/herramientas': [['#corone', 40], ['#papa', 40], ['#unir-pdf', 40], ['#imagen-pdf', 40]],
   '/info': [['main', 1200]],

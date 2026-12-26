@@ -94,7 +94,26 @@ export async function servir() {
   await new Promise((listo) => { servidor.listen(0, '127.0.0.1', listo); });
   return { url: `http://127.0.0.1:${servidor.address().port}`, cerrar: () => servidor.close() };
 }
+export const HUB = 'https://ingenieria-de-minas-y-metalurgia.github.io/Minas/';
+// Las pruebas no salen a internet: el intercampus de Minas se sustituye. HUB_LOCAL=<carpeta de Minas> prueba el real.
+async function hub(ruta) {
+  const camino = ruta.request().url().slice(HUB.length).split('?')[0];
+  const local = process.env.HUB_LOCAL && join(process.env.HUB_LOCAL, camino);
+  const cuerpo = local && existsSync(local) ? readFileSync(local)
+    : camino.endsWith('widget.js') ? "customElements.define('intercampus-unal', class extends HTMLElement {});" : '';
+  await ruta.fulfill({ body: cuerpo, contentType: TIPOS[extname(camino)] ?? 'text/plain', headers: { 'access-control-allow-origin': '*' } });
+}
 export async function navegador() {
+  const chrome = await lanzar();
+  const nuevo = chrome.newContext.bind(chrome);
+  chrome.newContext = async (opciones) => {
+    const contexto = await nuevo(opciones);
+    await contexto.route(`${HUB}**`, hub);
+    return contexto;
+  };
+  return chrome;
+}
+async function lanzar() {
   const { chromium } = await import('playwright-core');
   try { return await chromium.launch({ channel: 'chrome' }); } catch { return chromium.launch({ channel: 'msedge' }); }
 }
