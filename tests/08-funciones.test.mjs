@@ -12,7 +12,7 @@ async function usar(ruta, accion) {
   contexto.setDefaultTimeout(8000);
   try {
     const p = await contexto.newPage(), ajenos = [];
-    p.on('request', (r) => { if (!r.url().startsWith(sitio.url) && !r.url().startsWith('https://minas-medellin.vercel.app/') && /^https?:/.test(r.url())) ajenos.push(r.url()); });
+    p.on('request', (r) => { if (!r.url().startsWith(sitio.url) && /^https?:/.test(r.url())) ajenos.push(r.url()); });
     await p.goto(sitio.url + ruta);
     await accion(p);
     assert.deepEqual(ajenos, [], 'la página no debe hablar con otros servidores');
