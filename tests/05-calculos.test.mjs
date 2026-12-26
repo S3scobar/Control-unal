@@ -7,7 +7,7 @@ describe('rutas y notas', () => {
   let c, datos, salidas;
   before(async () => {
     c = await import('../src/scripts/calculos.js');
-    datos = json('src/data/intercampus.json');
+    datos = json('tests/fixtures/intercampus.json');
     const horas = (id) => datos.rutas.find((r) => r.id === id).franjas.flatMap((f) => f.horarios).map(c.aMinutos);
     salidas = { 'rob-vol': horas('robledo-volador'), 'vol-rob': horas('volador-robledo'), 'rio-vol': horas('rio-volador') };
   });

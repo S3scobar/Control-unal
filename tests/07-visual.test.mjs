@@ -83,7 +83,7 @@ describe('consistencia entre páginas', () => {
   }, id));
   for (const medida of Object.keys(ANCHOS)) {
     test(`${medida}: la barra no se mueve y los títulos nacen en el mismo punto`, async () => {
-      const m = await medir(medida), interiores = m.filter((x) => x.id !== 'inicio');
+      const m = await medir(medida), interiores = m.filter((x) => !['inicio', 'intercampus'].includes(x.id)); // el título de intercampus va en la vista de Minas Medellín
       for (const x of m) assert.deepEqual(x.barra, m[0].barra, `barra en ${x.id}`);
       for (const x of interiores) {
         assert.deepEqual(x.titulo, interiores[0].titulo, `letra en ${x.id}`);
@@ -158,6 +158,7 @@ describe('tacto, teclado y movimiento', () => {
     assert.deepEqual(ocultos, []);
   }, { reducedMotion: 'no-preference' }));
   test('sin JavaScript se lee todo', () => enTodas('computador', async (p, { id }) => {
+    if (id === 'intercampus') return; // sus horarios llegan de Minas con JavaScript
     const visibles = await p.locator('main h2').evaluateAll((n) => n.filter((x) => x.checkVisibility({ opacityProperty: true })).length).catch(() => p.locator('main h2').count());
     assert.ok(visibles > 0, id);
     assert.ok((await p.locator('main').innerText()).length > 400, id);

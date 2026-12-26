@@ -12,7 +12,7 @@ async function usar(ruta, accion) {
   contexto.setDefaultTimeout(8000);
   try {
     const p = await contexto.newPage(), ajenos = [];
-    p.on('request', (r) => { if (!r.url().startsWith(sitio.url) && /^https?:/.test(r.url())) ajenos.push(r.url()); });
+    p.on('request', (r) => { if (!r.url().startsWith(sitio.url) && !r.url().startsWith('https://minas-medellin.vercel.app/') && /^https?:/.test(r.url())) ajenos.push(r.url()); });
     await p.goto(sitio.url + ruta);
     await accion(p);
     assert.deepEqual(ajenos, [], 'la página no debe hablar con otros servidores');
@@ -100,21 +100,8 @@ describe('malla', () => {
 });
 
 describe('rutas', () => {
-  test('elegir campus y hora cambia la próxima salida', () => usar('/intercampus', async (p) => {
-    assert.match(await p.innerText('#salida-hora'), /^\d{2}:\d{2}$/);
-    await p.click('[data-seg="de"] [data-valor="rio"]');
-    await p.click('[data-seg="a"] [data-valor="rob"]');
-    assert.match(await p.innerText('#salida-detalle'), /El Volador/);
-    await p.click('[data-seg="modo"] [data-valor="metro"]');
-    await p.click('[data-seg="metro"] [data-valor="caribe"]');
-    assert.ok(await p.isVisible('[data-estacion="caribe"]'));
-  }));
-  test('tocar una hora de la tabla la pone arriba y se puede volver a la actual', () => usar('/intercampus', async (p) => {
-    const hora = p.locator('[data-ruta="rob-vol"] button[data-m]').nth(2), texto = (await hora.innerText()).trim();
-    await hora.click();
-    assert.equal(await p.innerText('#salida-hora'), texto);
-    await p.click('#salida-ahora');
-    assert.ok(await p.isHidden('#salida-ahora'));
+  test('el intercampus deja un camino a Minas Medellín', () => usar('/intercampus', async (p) => {
+    assert.ok(await p.getByRole('link', { name: 'Abrir las rutas en Minas Medellín' }).count());
   }));
 });
 

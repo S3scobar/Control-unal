@@ -1,7 +1,7 @@
 /* Service worker: hace instalable la web y deja ver lo último guardado sin internet. Cómo lo hace:
    lo pedido hace menos de 5 minutos sale de la copia; lo demás va a la red y, si no hay, se usa la última copia.
    Al recargar se pide todo de nuevo. No toca nada de otros dominios. */
-const CACHE = 'control-v1';
+const CACHE = 'control-v3';
 const RECIENTE = 5 * 60 * 1000;
 const MAXIMO = 150; // cada versión publicada trae archivos con otro nombre: los más viejos se van
 let recargadoEn = 0;
